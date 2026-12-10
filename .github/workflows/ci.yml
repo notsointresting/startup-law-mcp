@@ -17,6 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run validate-data
+      - name: Site data snapshot is current
+        run: npm run build-site && git diff --exit-code docs/index.html
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

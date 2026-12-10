@@ -20,6 +20,7 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "validate-data": "tsx scripts/validate-data.ts",
+    "build-site": "tsx scripts/build-site.ts",
     "prepublishOnly": "npm run build"
   },
   "engines": {

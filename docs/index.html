@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 a{color:var(--blue)}
 h1,h2,h3{margin:0}
 h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(38px,5.4vw,60px)}
+h1{font-size:clamp(34px,4vw,52px)}
 h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
 h3{font-size:17px;line-height:1.3;margin-bottom:4px}
 p{margin:0 0 12px;max-width:68ch}
@@ -46,23 +46,29 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 /* hero */
 .hero{position:relative;background:linear-gradient(160deg,var(--h1),var(--h2));color:#fff;isolation:isolate}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-.heroin{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 56px;align-items:start;pointer-events:none}
+.heroin{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center;pointer-events:none}
 .copy{pointer-events:auto;padding-top:8px}
 .copy .lede{color:#dfe3ff;margin-top:16px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;font:600 15px Inter,sans-serif;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid #fff;background:#fff;color:#0c1a8a;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:#fff}
 .btn:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr));gap:14px 18px;margin-top:8px;max-width:560px}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:14px 24px;pointer-events:auto;margin-bottom:28px}
 .stats div{border-top:1px solid rgba(255,255,255,.35);padding-top:8px;font-size:14px;color:#dfe3ff}
 .stats b{display:block;font-family:Spectral,serif;font-size:32px;font-weight:600;color:#fff;line-height:1.1}
-.slot{position:relative;pointer-events:auto;padding-bottom:96px}
+.slot{position:relative;pointer-events:auto;padding:56px 64px 104px 0}
 .hic .slot{pointer-events:none}
 .mode{position:absolute;left:max(5vw,16px);bottom:14px;margin:0;z-index:2;font-size:13px;color:#dfe3ff;background:rgba(5,8,40,.45);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;max-width:calc(100% - 32px)}
 .mode i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd84a;margin-right:6px;font-style:normal}
 .hic .mode i{background:#5cf2a0}
 /* docket card (inside the canvas when HTML-in-Canvas is available) */
-.card{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 20px 16px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 18px 40px rgba(3,6,40,.35);font:15px/1.45 Inter,system-ui,sans-serif;width:100%}
+.card{max-width:640px;background:var(--paper);color:var(--ink);border-radius:14px;padding:0;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 18px 40px rgba(3,6,40,.35);font:15px/1.45 Inter,system-ui,sans-serif;width:100%}
+.cbar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--rule);background:var(--panel);font-size:13px;color:var(--mute)}
+.cbar i{width:10px;height:10px;border-radius:50%;background:var(--rule);flex:none}
+.cbar code{font-size:13px;color:var(--ink);margin-right:auto;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar b{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#0a7a45;flex:none}
+.cbar b::before{content:"";width:7px;height:7px;border-radius:50%;background:#12b76a}
+.cbody{padding:18px 20px 16px}
 .card h3{font-family:Spectral,serif;font-size:24px;font-weight:600;letter-spacing:-.01em}
 .card .sub{font-size:14px;color:var(--mute);margin:2px 0 12px}
 .card fieldset{border:0;margin:0 0 10px;padding:0}
@@ -153,6 +159,8 @@ td code{color:var(--blue);white-space:nowrap}
 .tl time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tl p{font-size:15px;margin:0}
 .tl .meta{margin:0 0 4px}
+.tl li.month{display:block;padding:18px 0 4px 18px;font-family:Spectral,serif;font-size:20px;font-weight:600}
+.tl li.month::before{display:none}
 .today{color:var(--blue);font-weight:700;font-size:14px;padding:6px 0 6px 18px}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px}
 .tier{border-top:3px solid var(--blue);padding-top:10px}
@@ -163,9 +171,9 @@ td code{color:var(--blue);white-space:nowrap}
 footer{background:var(--h2);color:#dfe3ff}
 footer a{color:#fff}
 footer p{font-size:15px}
-@media(max-width:900px){.heroin{grid-template-columns:minmax(0,1fr)}.slot{padding-top:64px}.row{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.heroin{grid-template-columns:minmax(0,1fr)}.slot{padding:92px 0 24px}.card{max-width:none}.row{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.finder{grid-template-columns:minmax(0,1fr)}.finder .out{order:-1}.list{max-height:none}}
-@media(max-width:600px){nav .scroll{width:100%;padding-bottom:6px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:2px 0}.ob{grid-template-columns:minmax(0,1fr)}.big{font-size:44px}.res{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em}}
+@media(max-width:600px){nav .scroll{width:100%;padding-bottom:6px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:last-child{grid-column:1/-1}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:2px 0}.ob{grid-template-columns:minmax(0,1fr)}.big{font-size:44px}.res{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em}}
 @media(prefers-reduced-motion:no-preference){.ob{animation:in .25s ease-out both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
 </head>
@@ -179,12 +187,13 @@ footer p{font-size:15px}
   <div class="wrap heroin">
     <div class="copy">
       <h1>Know which laws apply to your startup, with the official source for each one</h1>
-      <p class="lede">startup-law-mcp is an open-source, read-only Model Context Protocol server. Give Claude or any MCP client your startup's facts and it returns the obligations that may apply in each country, tagged by verification level and linked to the gazette, EUR-Lex or legislation page they come from.</p>
+      <p class="lede">An open-source, read-only MCP server. Give Claude your startup's facts and get the obligations that may apply in each country, each tagged by verification level and linked to the gazette, EUR-Lex or legislation page it comes from.</p>
       <div class="cta"><a class="btn" href="#install">Install in two minutes</a><a class="btn ghost" href="https://github.com/notsointresting/startup-law-mcp">View on GitHub</a></div>
-      <div class="stats" id="stats"></div>
     </div>
     <div class="slot" id="slot">
       <form class="card" id="card" aria-label="Quick obligation check">
+        <div class="cbar"><i></i><i></i><i></i><code>get_startup_obligations</code><b>Live</b></div>
+        <div class="cbody">
         <h3>What applies to you?</h3>
         <p class="sub">Tick your markets and features. Results update instantly from the server's rules.</p>
         <fieldset><legend>Based in</legend><div class="chips" id="q-inc"></div></fieldset>
@@ -192,8 +201,10 @@ footer p{font-size:15px}
         <fieldset><legend>Your product</legend><div class="chips" id="q-ft"></div></fieldset>
         <div class="res"><div class="big" id="q-n">0<small>obligations to review</small></div><ul class="top" id="q-top"></ul></div>
         <a class="more" href="#finder">See every result with citations</a>
+        </div>
       </form>
     </div>
+    <div class="stats" id="stats"></div>
   </div>
   <p class="mode" id="mode"><i></i>Docket card shown as standard HTML over the canvas</p>
 </header>
@@ -386,7 +397,7 @@ function evalOb(o,s){
 function match(s){const rows=[],qs=new Set();for(const o of OB){if(o.rp)continue;const e=evalOb(o,s);if(!e)continue;e.q.forEach(x=>qs.add(x));rows.push({o,e})}rows.sort((a,b)=>RO[a.o.r]-RO[b.o.r]||a.e.st-b.e.st);return{rows,qs}}
 
 /* stats */
-$("stats").innerHTML=[[N.sources,"official sources"],[N.instruments,"laws and rules"],[N.obligations,"founder obligations"],[N.jurisdictions,"jurisdictions mapped"]].map(x=>`<div><b>${esc(x[0])}</b>${x[1]}</div>`).join("");
+$("stats").innerHTML=[[N.sources,"official sources"],[N.instruments,"laws and rules"],[N.obligations,"founder obligations"],[N.jurisdictions,"jurisdictions mapped"],[N.updates,"legal updates tracked"]].map(x=>`<div><b>${esc(x[0])}</b>${x[1]}</div>`).join("");
 
 /* full finder */
 const EX={inc:"IN",mk:["IN","EU"],ct:"B2C",rv:"under_500k",ft:["ai_chatbot","paid_subscriptions","user_accounts","collects_personal_data"]};
@@ -453,13 +464,15 @@ $("tiers").innerHTML=[[T.tier_1_deep_dive,"Tier 1 deep dives","India, US, EU and
 const pad=n=>String(n).padStart(2,"0");
 const now=new Date();const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const fmt=d=>{const[y,m,dd]=d.split("-");return `${+dd} ${MON[+m-1]} ${y}`};
 const KIND=k=>String(k).replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
 const dated=UP.filter(u=>u.d).sort((a,b)=>b.d.localeCompare(a.d));
 let tf="all";
 function drawTl(){
-  let html="",marked=false;
+  let html="",marked=false,lastM="";
   for(const u of dated){const fut=u.d>today;if(tf==="fut"&&!fut||tf==="past"&&fut)continue;
+    const mk=u.d.slice(0,7);if(mk!==lastM){lastM=mk;html+=`<li class="month">${MONL[+mk.slice(5)-1]} ${mk.slice(0,4)}</li>`}
     if(!fut&&!marked&&tf==="all"){html+=`<li class="today" style="display:block">Today, ${fmt(today)}</li>`;marked=true}
     html+=`<li class="${fut?"fut":""}"><time datetime="${esc(u.d)}">${fmt(u.d)}</time><div><div class="meta"><span class="tag">${esc(u.jn)}</span><span class="tag">${esc(KIND(u.k))}</span><span class="tag">${esc(CONF[u.v]||u.v)}</span></div><p>${esc(u.s)}${u.u?` <a href="${esc(u.u)}" target="_blank" rel="noopener">Source</a>`:""}</p></div></li>`}
   $("tl").innerHTML=html||`<li class="today" style="display:block">Nothing in this range.</li>`;
@@ -478,34 +491,36 @@ try{const p=document.createElement("canvas");p.setAttribute("content","drawable"
 const NODES=[["IN",.84,.12],["EU",.96,.34],["US",.58,.06],["UK",.99,.6],["SG",.92,.88],["BR",.62,.96],["CA",.74,.02],["AU",.8,.98],["JP",1,.16],["KR",.5,.9],["CN",.46,.2],["AE",.98,.8],["DE",.99,.47]];
 const scene={active:new Set(["IN","EU"]),ripples:[],pulse(){this.ripples.push(performance.now());if(this.ripples.length>4)this.ripples.shift();kick()}};
 let dpr=1,W=0,H=0,run=false,failed=0;
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(HIC)card.style.width=slot.clientWidth+"px"}
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(HIC){const cs=getComputedStyle(slot);card.style.width=(slot.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))+"px"}}
 const probe=document.createElement("i");probe.style.display="none";hero.appendChild(probe);
 function col(v){probe.style.color=`var(${v})`;return getComputedStyle(probe).color||"#0c1a8a"}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 const padTop=()=>parseFloat(getComputedStyle(slot).paddingTop)||0;
-function cardRect(){const c=cv.getBoundingClientRect();if(!HIC){const k=card.getBoundingClientRect();return{x:k.left-c.left,y:k.top-c.top,w:k.width,h:k.height}}const s=slot.getBoundingClientRect();return{x:s.left-c.left,y:s.top-c.top+padTop(),w:s.width,h:card.offsetHeight}}
-function nodePos(n,r,i){
-  if(W<900){const top=i%2===0,row=NODES.filter((_,k)=>k%2===(top?0:1)),j=Math.floor(i/2);const step=(W-48)/Math.max(1,row.length-1);return[24+step*j,top?r.y-34:r.y+r.h+44]}
-  let x=r.x-90+(W-r.x+90)*n[1],y=30+(H-90)*n[2];
-  if(x>r.x-24&&x<r.x+r.w+24&&y>r.y-24&&y<r.y+r.h+24){y=n[2]<.5?r.y-34:r.y+r.h+40}return[Math.max(24,Math.min(W-24,x)),Math.max(18,Math.min(H-18,y))]}
+function cardRect(){const c=cv.getBoundingClientRect();if(!HIC){const k=card.getBoundingClientRect();return{x:k.left-c.left,y:k.top-c.top,w:k.width,h:k.height}}const s=slot.getBoundingClientRect();return{x:s.left-c.left+(parseFloat(getComputedStyle(slot).paddingLeft)||0),y:s.top-c.top+padTop(),w:card.offsetWidth,h:card.offsetHeight}}
+function layout(r){const n=NODES.length,pts=[];
+  if(W>=900){const tx0=r.x+28,tx1=r.x+r.w+40,ty=r.y-30,ry0=r.y+14,ry1=r.y+r.h-14,rx=r.x+r.w+40,L1=tx1-tx0,L2=ry1-ry0;
+    for(let i=0;i<n;i++){const d=(i+.5)/n*(L1+L2);pts.push(d<L1?[tx0+d,ty]:[rx,ry0+d-L1])}}
+  else{const half=Math.ceil(n/2);for(let i=0;i<n;i++){const row=i<half?0:1,k=row?i-half:i,cnt=row?n-half:half,step=(r.w-32)/Math.max(1,cnt-1);pts.push([r.x+16+step*k,row?r.y-26:r.y-64])}}
+  return pts}
 function paint(t){
   size();ctx.setTransform(dpr,0,0,dpr,0,0);
   const g=ctx.createLinearGradient(0,0,W*.4,H);const C1=col("--h1"),C2=col("--h2");g.addColorStop(0,C1);g.addColorStop(1,C2);
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle="rgba(255,255,255,.05)";ctx.lineWidth=1;for(let y=0.5;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
   const r=cardRect(),cx=r.x+r.w/2,cy=r.y+r.h*.45,sec=t/1000;
-  if(HIC&&W>=900){try{const top=r.y+r.h+10;for(let k=0;k<6;k++){ctx.save();ctx.beginPath();ctx.rect(r.x-4,top+k*16,r.w+8,16);ctx.clip();ctx.translate(0,(r.y+r.h)*2+10);ctx.scale(1,-1);ctx.globalAlpha=.2*(1-k/6);ctx.drawElementImage(card,r.x,r.y);ctx.restore()}}catch(e){}}
-  ctx.font="600 13px Inter,system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
-  NODES.forEach((n,i)=>{const[x,y]=nodePos(n,r,i);const on=scene.active.has(n[0]);
+  ctx.fillStyle="rgba(255,255,255,.09)";for(let y=12;y<H;y+=24)for(let x=12;x<W;x+=24)ctx.fillRect(x,y,1.2,1.2);
+  const glow=ctx.createRadialGradient(cx,cy,10,cx,cy,Math.max(r.w,r.h)*.9);glow.addColorStop(0,"rgba(120,150,255,.28)");glow.addColorStop(1,"rgba(120,150,255,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  if(HIC&&W>=900){try{const top=r.y+r.h+10;for(let k=0;k<6;k++){ctx.save();ctx.beginPath();ctx.rect(r.x-4,top+k*16,r.w+8,16);ctx.clip();ctx.translate(0,(r.y+r.h)*2+10);ctx.scale(1,-1);ctx.globalAlpha=.2*(1-k/6);ctx.drawElementImage(card,r.x,r.y,r.w,r.h);ctx.restore()}}catch(e){}}
+  ctx.font=`600 ${W<600?11:12}px Inter,system-ui,sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";
+  const P=layout(r);NODES.forEach((n,i)=>{const[x,y]=P[i];const on=scene.active.has(n[0]);
     const ex=Math.max(r.x,Math.min(r.x+r.w,x)),ey=Math.max(r.y,Math.min(r.y+r.h,y));const mx=(x+ex)/2+(cy-y)*.15,my=(y+ey)/2+(x-cx)*.08;
-    ctx.strokeStyle=on?"rgba(160,180,255,.75)":"rgba(255,255,255,.12)";ctx.lineWidth=on?1.5:1;ctx.setLineDash(on?[]:[3,5]);ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(mx,my,ex,ey);ctx.stroke();ctx.setLineDash([]);
+    if(on){ctx.strokeStyle="rgba(190,205,255,.8)";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(mx,my,ex,ey);ctx.stroke()}
     if(on&&!reduce){for(let k=0;k<2;k++){const u=(sec*.35+k*.5+n[1])%1;const px=(1-u)**2*x+2*(1-u)*u*mx+u*u*ex,py=(1-u)**2*y+2*(1-u)*u*my+u*u*ey;ctx.fillStyle="rgba(255,232,120,.95)";ctx.beginPath();ctx.arc(px,py,2.2,0,7);ctx.fill()}}
-    ctx.fillStyle=on?"#ffffff":"rgba(255,255,255,.14)";ctx.beginPath();ctx.arc(x,y,on?17:14,0,7);ctx.fill();
-    if(on){ctx.strokeStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.arc(x,y,21+Math.sin(sec*2+n[1]*9)*2*(reduce?0:1),0,7);ctx.stroke()}
+    const rad=W<600?13:16;ctx.fillStyle=on?"#ffffff":"rgba(255,255,255,.13)";ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill();if(!on){ctx.strokeStyle="rgba(255,255,255,.22)";ctx.lineWidth=1;ctx.stroke()}
+    if(on){ctx.strokeStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.arc(x,y,rad+4+Math.sin(sec*2+n[1]*9)*2*(reduce?0:1),0,7);ctx.stroke()}
     ctx.fillStyle=on?"#0c1a8a":"rgba(255,255,255,.7)";ctx.fillText(n[0],x,y+.5)});
   if(HIC){
     try{
-      const m=ctx.drawElementImage(card,r.x,r.y);if(m&&typeof m.toString==="function"&&m.a!==undefined)card.style.transform=m.toString();
+      const m=ctx.drawElementImage(card,r.x,r.y,r.w,r.h);if(m&&typeof m.toString==="function"&&m.a!==undefined)card.style.transform=m.toString();
       if(!reduce){const p=((sec%7)/7)*1.6-.3;if(p>0&&p<1){const sy=r.y+r.h*p;ctx.save();rr(r.x,r.y,r.w,r.h,14);ctx.clip();const sg=ctx.createLinearGradient(0,sy-70,0,sy);sg.addColorStop(0,"rgba(20,40,200,0)");sg.addColorStop(1,"rgba(20,40,200,.10)");ctx.fillStyle=sg;ctx.fillRect(r.x,sy-70,r.w,70);ctx.fillStyle="rgba(20,40,200,.7)";ctx.fillRect(r.x,sy-1,r.w,2);ctx.restore()}}
       failed=0;
     }catch(e){if(++failed>3)fallback()}
@@ -518,7 +533,7 @@ function fallback(){HIC=false;document.documentElement.classList.remove("hic");c
 if(HIC){
   cv.setAttribute("content","drawable");card.setAttribute("drawable","");document.documentElement.classList.add("hic");
   cv.appendChild(card);size();
-  new ResizeObserver(()=>{slot.style.height=(card.offsetHeight+96+padTop())+"px";kick()}).observe(card);
+  new ResizeObserver(()=>{{const cs=getComputedStyle(slot);slot.style.height=(card.offsetHeight+padTop()+parseFloat(cs.paddingBottom))+"px"};kick()}).observe(card);
   cv.onpaint=()=>paint(performance.now());
   $("mode").innerHTML="<i></i>Live HTML drawn inside canvas with HTML-in-Canvas";$("hicstatus").textContent="supports HTML-in-Canvas, so the card is drawn inside the canvas";
   let got=false;const once=()=>{got=true};cv.addEventListener("paint",once,{once:true});cv.requestPaint();setTimeout(()=>{if(!got)fallback()},1500);

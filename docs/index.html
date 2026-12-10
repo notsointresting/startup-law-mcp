@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>startup-law-mcp</title>
+<meta name="claude:search" content="Landing page for startup-law-mcp, an open-source read-only MCP server that tells founders which laws may apply to their startup across countries, with official citations. Includes a live obligation finder drawn inside a canvas with HTML-in-Canvas, a cited ledger of real fines and disputes from ignoring startup law, a worked case study, the eight tools, a legal-updates timeline and install steps. Looks like an ultramarine statute docket.">
+<meta name="description" content="A read-only MCP server that tells founders which laws may apply to their startup across countries, and cites the official source for every answer. General information, not legal advice.">
+<meta property="og:title" content="startup-law-mcp: which laws apply to your startup, with official citations">
+<meta property="og:description" content="Read-only MCP server: 85 official sources, 84 laws, 47 founder obligations, 8 tools. General information, not legal advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a technical product site for founders and developers: calm, exact, a little ceremonial
+   IDEA   a statute docket: an official register whose cover is a live docket card you can fill in
+   PICTURE the hero canvas: a constellation of jurisdictions threading citations into a live, clickable docket card
+           (drawn with HTML-in-Canvas where supported, plain DOM over the canvas elsewhere)
+   COLOUR ultramarine field #1428c8 dominant, paper white, ink #0f1020, signal red #d92d20 only for consequences and critical
+   TYPE   Spectral 500/600 display + Inter text
+   LAYOUT laptop: title quiet in the hero's top-left corner, docket card right on the constellation; phone: title, card, stats */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d1c);--ink:light-dark(#0f1020,#e9eaf4);--mute:light-dark(#545869,#a3a7bd);--rule:light-dark(#dde0ea,#262a45);--panel:light-dark(#f3f5fc,#14172c);--blue:light-dark(#1428c8,#8f9bff);--red:light-dark(#d92d20,#ff8b80);--amber:light-dark(#9a5300,#ffb35c);--h1:light-dark(#1630d6,#0d1350);--h2:light-dark(#0c1a8a,#05071d);--paper:light-dark(#ffffff,#171a35);--pink:light-dark(#fff0ee,#2a1215)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{margin:0}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:17px;line-height:1.3;margin-bottom:4px}
+p{margin:0 0 12px;max-width:68ch}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--h2) 92%,transparent);backdrop-filter:blur(8px);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:6px 22px;min-height:56px;flex-wrap:wrap}
+nav b{font-family:Spectral,serif;font-size:20px;font-weight:600;margin-right:auto}
+nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.85;padding:8px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.scroll{overflow-x:auto;display:flex;gap:22px}
+.scroll a{flex:none}
+/* hero */
+.hero{position:relative;background:linear-gradient(160deg,var(--h1),var(--h2));color:#fff;isolation:isolate}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.heroin{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 56px;align-items:start;pointer-events:none}
+.copy{pointer-events:auto;padding-top:8px}
+.copy .lede{color:#dfe3ff;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 15px Inter,sans-serif;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid #fff;background:#fff;color:#0c1a8a;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff}
+.btn:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr));gap:14px 18px;margin-top:8px;max-width:560px}
+.stats div{border-top:1px solid rgba(255,255,255,.35);padding-top:8px;font-size:14px;color:#dfe3ff}
+.stats b{display:block;font-family:Spectral,serif;font-size:32px;font-weight:600;color:#fff;line-height:1.1}
+.slot{position:relative;pointer-events:auto;padding-bottom:96px}
+.hic .slot{pointer-events:none}
+.mode{position:absolute;left:max(5vw,16px);bottom:14px;margin:0;z-index:2;font-size:13px;color:#dfe3ff;background:rgba(5,8,40,.45);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;max-width:calc(100% - 32px)}
+.mode i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd84a;margin-right:6px;font-style:normal}
+.hic .mode i{background:#5cf2a0}
+/* docket card (inside the canvas when HTML-in-Canvas is available) */
+.card{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 20px 16px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 18px 40px rgba(3,6,40,.35);font:15px/1.45 Inter,system-ui,sans-serif;width:100%}
+.card h3{font-family:Spectral,serif;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.card .sub{font-size:14px;color:var(--mute);margin:2px 0 12px}
+.card fieldset{border:0;margin:0 0 10px;padding:0}
+.card legend{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 12px;min-height:36px;font-size:14px;cursor:pointer;user-select:none}
+.chip input{accent-color:var(--blue);width:16px;height:16px;margin:0}
+.chip:has(input:checked){border-color:var(--blue);color:var(--blue);font-weight:600;background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.chip:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.res{border-top:1px solid var(--rule);margin-top:6px;padding-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start}
+.big{font-family:Spectral,serif;font-size:56px;font-weight:600;line-height:.95;color:var(--blue)}
+.big small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:6px}
+.top{list-style:none;margin:0;padding:0;font-size:14px}
+.top li{padding:3px 0;display:flex;gap:8px}
+.top li span{flex:none;font-size:12px;font-weight:700;min-width:4.6em;padding-top:2px}
+.c-critical{color:var(--red)}.c-high{color:var(--amber)}.c-medium,.c-low{color:var(--mute)}
+.card .more{display:inline-block;margin-top:10px;font-weight:600;font-size:14px}
+/* sections */
+.warn{border-left:4px solid var(--blue);background:var(--panel);padding:14px 18px;max-width:none;margin:0}
+.finder{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;margin-top:24px}
+.ctl{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.ctl fieldset{border:0;padding:0;margin:0 0 16px}
+.ctl legend{font-weight:600;font-size:14px;margin-bottom:8px}
+select{font:16px Inter,sans-serif;width:100%;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px}
+.pbtn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+.pbtn:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.docket{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--bg)}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.tally{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tally b{font-size:22px;color:var(--ink);font-family:Spectral,serif;font-weight:600;margin-right:4px}
+.list{max-height:min(640px,calc(100vh - 260px));overflow:auto}
+@media(min-width:761px){.finder .out{position:sticky;top:72px;align-self:start}.sticky{position:sticky;top:72px;align-self:start}}
+.ob{padding:14px 18px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 14px}
+.ob:last-child{border-bottom:0}
+.risk{font-size:13px;font-weight:700;text-transform:capitalize;padding-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{font-size:13px;border:1px solid var(--rule);border-radius:4px;padding:1px 7px;white-space:nowrap}
+.tag.st{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,transparent)}
+.tag.ins{background:var(--panel)}
+.ob p{font-size:15px;margin:0}
+.cite{font-size:13px;margin-top:6px;color:var(--mute)}
+.cite a{overflow-wrap:anywhere}
+.qs{padding:14px 18px;background:var(--panel);border-top:1px solid var(--rule);font-size:15px}
+.qs ul{margin:6px 0 0;padding-left:18px}
+.empty{padding:28px 18px;color:var(--mute)}
+/* consequences */
+.why{background:var(--pink)}
+.why h2{max-width:24ch}
+.ledger{margin-top:28px;border-top:3px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,300px);gap:6px 28px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.amt{font-family:Spectral,serif;font-size:clamp(28px,3vw,38px);font-weight:600;line-height:1;color:var(--red);white-space:nowrap}
+.amt small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:6px;white-space:normal}
+.row h3{font-size:18px}
+.row p{font-size:15px;margin:0 0 6px}
+.lesson{font-size:15px;border-left:2px solid var(--red);padding-left:12px}
+.lesson b{display:block;font-size:13px;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 56px;margin-top:44px}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.bar .tr{height:26px;background:color-mix(in srgb,var(--red) 12%,transparent);border-radius:4px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--red)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.beyond{list-style:none;margin:10px 0 0;padding:0}
+.beyond li{padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent);font-size:15px}
+.beyond li b{display:block;font-size:16px}
+/* case, tools, updates, install */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px 48px}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px;font:13.5px/1.5 ui-monospace,Menlo,monospace;margin:0;overflow-x:auto}
+.alt pre{background:var(--bg)}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;font-weight:600;font-size:15px}
+.copy-b{font:500 13px Inter,sans-serif;min-height:34px;padding:0 12px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.found{list-style:none;padding:0;margin:8px 0 18px}
+.found li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:4px}
+.found li::before{content:"✓";color:var(--blue);font-weight:700}
+.found.gap li::before{content:"!";color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td code{color:var(--blue);white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 18px;padding:10px 0 10px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.tl li.fut::before{background:var(--blue)}
+.tl time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl p{font-size:15px;margin:0}
+.tl .meta{margin:0 0 4px}
+.today{color:var(--blue);font-weight:700;font-size:14px;padding:6px 0 6px 18px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px}
+.tier{border-top:3px solid var(--blue);padding-top:10px}
+.tier:nth-child(2){border-color:color-mix(in srgb,var(--blue) 50%,var(--bg))}
+.tier:nth-child(3){border-color:var(--rule)}
+.tier b{font-family:Spectral,serif;font-size:32px;font-weight:600;display:block}
+.tier p{font-size:15px}
+footer{background:var(--h2);color:#dfe3ff}
+footer a{color:#fff}
+footer p{font-size:15px}
+@media(max-width:900px){.heroin{grid-template-columns:minmax(0,1fr)}.slot{padding-top:64px}.row{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.finder{grid-template-columns:minmax(0,1fr)}.finder .out{order:-1}.list{max-height:none}}
+@media(max-width:600px){nav .scroll{width:100%;padding-bottom:6px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:2px 0}.ob{grid-template-columns:minmax(0,1fr)}.big{font-size:44px}.res{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:no-preference){.ob{animation:in .25s ease-out both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><b>startup-law-mcp</b>
+  <div class="scroll"><a href="#finder">Finder</a><a href="#why">Why it matters</a><a href="#case">Case study</a><a href="#tools">Tools</a><a href="#updates">Updates</a><a href="#install">Install</a><a href="https://github.com/notsointresting/startup-law-mcp">GitHub</a></div>
+</div></nav>
+
+<header class="hero band" id="hero">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="wrap heroin">
+    <div class="copy">
+      <h1>Know which laws apply to your startup, with the official source for each one</h1>
+      <p class="lede">startup-law-mcp is an open-source, read-only Model Context Protocol server. Give Claude or any MCP client your startup's facts and it returns the obligations that may apply in each country, tagged by verification level and linked to the gazette, EUR-Lex or legislation page they come from.</p>
+      <div class="cta"><a class="btn" href="#install">Install in two minutes</a><a class="btn ghost" href="https://github.com/notsointresting/startup-law-mcp">View on GitHub</a></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="slot" id="slot">
+      <form class="card" id="card" aria-label="Quick obligation check">
+        <h3>What applies to you?</h3>
+        <p class="sub">Tick your markets and features. Results update instantly from the server's rules.</p>
+        <fieldset><legend>Based in</legend><div class="chips" id="q-inc"></div></fieldset>
+        <fieldset><legend>Selling to</legend><div class="chips" id="q-mk"></div></fieldset>
+        <fieldset><legend>Your product</legend><div class="chips" id="q-ft"></div></fieldset>
+        <div class="res"><div class="big" id="q-n">0<small>obligations to review</small></div><ul class="top" id="q-top"></ul></div>
+        <a class="more" href="#finder">See every result with citations</a>
+      </form>
+    </div>
+  </div>
+  <p class="mode" id="mode"><i></i>Docket card shown as standard HTML over the canvas</p>
+</header>
+
+<section class="band" id="finder"><div class="wrap">
+  <p class="warn"><b>General information, not legal advice.</b> Results come from a curated knowledge base with a research cut-off of 9 December 2026. They do not create an attorney-client relationship, do not guarantee compliance and may be out of date. Verify each citation against the official source and talk to qualified local counsel before acting.</p>
+  <h2 style="margin-top:40px">The full obligation finder</h2>
+  <p class="lede">This runs a simplified copy of the server's <code>get_startup_obligations</code> rules on all seeded obligations, in your browser. Nothing is sent anywhere.</p>
+  <div class="finder">
+    <form class="ctl" id="f" aria-label="Startup facts">
+      <fieldset><legend>Incorporated in</legend><select id="inc"></select></fieldset>
+      <fieldset><legend>Target markets</legend><div class="chips" id="mk"></div></fieldset>
+      <fieldset><legend>Customers</legend><select id="ct"><option value="B2C">Consumers (B2C)</option><option value="B2B">Businesses (B2B)</option><option value="mixed">Both</option><option value="unknown">Not sure yet</option></select></fieldset>
+      <fieldset><legend>Annual revenue</legend><select id="rv"><option value="under_500k">Under $500k</option><option value="500k_to_2m">$500k to $2M</option><option value="2m_to_10m">$2M to $10M</option><option value="over_50m">Over $50M</option><option value="unknown">Not sure</option></select></fieldset>
+      <fieldset><legend>Product and business features</legend><div class="chips" id="ft"></div></fieldset>
+      <button type="button" class="pbtn" id="reset">Reset to example</button>
+    </form>
+    <div class="out">
+      <div class="docket">
+        <div class="dhead"><h3>Obligations to review</h3><div class="tally" id="tally"></div></div>
+        <div class="list" id="list"></div>
+        <div class="qs" id="qs"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band why" id="why"><div class="wrap">
+  <h2>Skipping the legal basics has cost companies from ₹5 lakh to €1.2 billion</h2>
+  <p class="lede">These are real, published outcomes. Big companies make the headlines, but the same rules reach a five-person startup the day it has users in that market. Each row links to the regulator's release, the filing or a report on it, and says which check in this server covers the same risk.</p>
+  <div class="ledger" id="ledger"></div>
+  <div class="split">
+    <div>
+      <h3 style="font-family:Spectral,serif;font-size:26px;font-weight:500">How high the ceilings go</h3>
+      <p>Maximum fines as a share of worldwide annual turnover. Where the fixed cap is higher, the cap applies instead.</p>
+      <div class="bars" id="bars"></div>
+      <p class="note">EU GDPR Art. 83(5): €20M or 4%. EU AI Act Art. 99(3), prohibited practices: €35M or 7%. UK DMCC Act 2024: up to 10%, imposed directly by the CMA since 6 April 2025. India's DPDP Act sets fixed caps instead: up to ₹250 crore for failing to protect personal data, enforceable from 13 May 2027. Sources: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR</a>, <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act</a>, <a href="https://www.legislation.gov.uk/ukpga/2024/13">DMCC Act</a>, <a href="https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf">DPDP Act Schedule</a>.</p>
+    </div>
+    <div>
+      <h3 style="font-family:Spectral,serif;font-size:26px;font-weight:500">What it costs beyond the fine</h3>
+      <ul class="beyond">
+        <li><b>You can be ordered to stop</b>Meta was told to suspend EU-to-US transfers; Clearview's orders carry up to €5.1 million in extra penalty payments if ignored.</li>
+        <li><b>You pay customers back</b>Epic's $245 million went to refunds, on top of its $275 million penalty.</li>
+        <li><b>Founders can be personally exposed</b>The Dutch regulator said it was examining whether Clearview's directors could be held personally liable.</li>
+        <li><b>Rounds stall in due diligence</b>Missing founder and contractor IP assignments are a critical, hard-to-fix gap that investors check first.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="case"><div class="wrap grid2">
+  <div>
+    <h2>We ran it on a real startup before writing this page</h2>
+    <p>The first field test was an India-only consumer AI shopping assistant funded by affiliate links, run by a small team. This is the profile we sent to <code>get_startup_obligations</code>:</p>
+    <div class="codehead">business_profile <button class="copy-b" data-c="prof">Copy</button></div>
+<pre id="prof">{
+  "incorporation_jurisdiction": "IN",
+  "target_jurisdictions": ["IN"],
+  "customer_type": "B2C",
+  "stage": "public_launch",
+  "revenue_band_usd": "under_500k",
+  "headcount_band": "1_to_10",
+  "features": ["collects_personal_data", "user_accounts",
+    "ads_tracking_or_cookies", "cross_border_data_transfer",
+    "ai_chatbot", "generative_ai_content",
+    "reviews_or_influencer_marketing"]
+}</pre>
+  </div>
+  <div>
+    <h3>What it found</h3>
+    <ul class="found">
+      <li><span>DPDP notice and consent for Indian users, with substantive duties from 13 May 2027.</span></li>
+      <li><span>CERT-In: report cyber incidents within 6 hours and keep 180 days of logs in India.</span></li>
+      <li><span>Signed present-tense IP assignments from every founder and contractor.</span></li>
+      <li><span>App store, cloud and LLM API policies, labelled as platform policy rather than law.</span></li>
+      <li><span>Six follow-up questions instead of guesses, such as whether anyone under 18 can sign up and whether a founder built the product while employed elsewhere.</span></li>
+    </ul>
+    <h3>What it missed, and what we're fixing next</h3>
+    <ul class="found gap">
+      <li><span>India coverage is thin: no IT Rules grievance-officer duty, no affiliate and endorsement disclosure, no DPDP breach-notice or transfer rules yet.</span></li>
+      <li><span>India's dark-patterns duty only triggers when you take payments, though the guidelines cover any platform.</span></li>
+      <li><span>Checklists are not yet filtered by jurisdiction and features, and a few global practice items are tagged verified without an official source.</span></li>
+    </ul>
+    <p class="note">We publish the misses because a legal tool that hides its gaps is worse than none. Corrections from lawyers are welcome on GitHub.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="tools"><div class="wrap grid2">
+  <div>
+    <h2>Eight read-only tools</h2>
+    <p>Every tool is marked <code>readOnlyHint: true</code>. Nothing is filed, paid or sent. Each response carries the disclaimer, a boundary label, verification tags and citations.</p>
+    <div class="scroll" style="display:block"><table class="stack"><thead><tr><th>Tool</th><th>Use it for</th></tr></thead><tbody id="toolrows"></tbody></table></div>
+  </div>
+  <div>
+    <h2>Why you can trust the output</h2>
+    <div class="scroll" style="display:block"><table class="stack"><thead><tr><th>Principle</th><th>How it is enforced</th></tr></thead><tbody id="trust"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" id="updates"><div class="wrap grid2">
+  <div class="sticky">
+    <h2>The law keeps moving, so the server tracks what changed</h2>
+    <p><code>check_legal_updates</code> returns commencements, amendments, repeals and drafts since any date. These are the dated entries in the current knowledge base, newest first.</p>
+    <div class="seg" role="group" aria-label="Filter updates"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="fut" aria-pressed="false">Coming up</button><button type="button" data-f="past" aria-pressed="false">Already in effect</button></div>
+    <h3 style="margin-top:28px">Coverage</h3>
+    <div class="tiers" id="tiers"></div>
+  </div>
+  <ol class="tl" id="tl" aria-label="Legal updates timeline"></ol>
+</div></section>
+
+<section class="band alt" id="install"><div class="wrap grid2">
+  <div>
+    <h2>Set it up in two minutes</h2>
+    <p>Needs Node.js 20 or newer. The server speaks MCP over stdio.</p>
+    <div class="codehead">Build <button class="copy-b" data-c="c1">Copy</button></div>
+<pre id="c1">git clone https://github.com/notsointresting/startup-law-mcp.git
+cd startup-law-mcp
+npm install
+npm run build</pre>
+    <div class="codehead">Claude Code <button class="copy-b" data-c="c2">Copy</button></div>
+<pre id="c2">claude mcp add startup-law -- node /absolute/path/to/startup-law-mcp/dist/index.js</pre>
+  </div>
+  <div>
+    <div class="codehead" style="margin-top:0">Claude Desktop config <button class="copy-b" data-c="c3">Copy</button></div>
+<pre id="c3">{
+  "mcpServers": {
+    "startup-law": {
+      "command": "node",
+      "args": ["/absolute/path/to/startup-law-mcp/dist/index.js"]
+    }
+  }
+}</pre>
+    <div class="codehead">Then ask</div>
+<pre>I'm an Indian B2C AI chatbot with subscriptions launching in the EU.
+What applies to me, and what should I ask my lawyer?</pre>
+  </div>
+</div></section>
+
+<section class="band" id="canvas"><div class="wrap grid2">
+  <div>
+    <h2>How the docket card at the top is drawn</h2>
+    <p>In Chrome and Edge 157 and later, the card is real, focusable HTML placed inside the <code>&lt;canvas&gt;</code> with <code>content="drawable"</code> and painted by <code>drawElementImage()</code>. That lets the canvas reflect the live form, sweep a verification line across it and send citation threads to the markets you tick, while clicks, keyboard focus and screen readers still reach the real form.</p>
+    <p>Everywhere else the same card is ordinary HTML laid over the canvas, so nothing is lost. Your browser: <b id="hicstatus">checking</b>.</p>
+  </div>
+  <div>
+    <div class="codehead" style="margin-top:0">Feature check used on this page</div>
+<pre>const probe = document.createElement("canvas");
+probe.setAttribute("content", "drawable");
+const ok = probe.content === "drawable"
+  &amp;&amp; "drawElementImage" in CanvasRenderingContext2D.prototype
+  &amp;&amp; "requestPaint" in HTMLCanvasElement.prototype;</pre>
+    <p class="note">Testing the attribute as well as the method matters: Chromium 147 to 156 expose the method behind a flag but use the older <code>layoutsubtree</code> attribute.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p><b>General information, not legal advice.</b> startup-law-mcp returns educational legal information from a curated knowledge base (research cut-off 9 December 2026). It may be incomplete or out of date. Items marked partially verified or secondary source only need primary-source checks before commercial use. Consult qualified local counsel before acting.</p>
+  <p>Source: <a href="https://github.com/notsointresting/startup-law-mcp">github.com/notsointresting/startup-law-mcp</a> · MIT license · Corrections welcome, with the official source URL, the exact section and the date you checked it.</p>
+</div></footer>
+
+<script id="kb" type="application/json">{"counts":{"jurisdictions":52,"sources":85,"direct":50,"instruments":84,"obligations":47,"updates":26},"tiers":{"tier_1_deep_dive":22,"tier_2_enhanced":29,"reference":1},"ob":[{"id":"EU-AIA-ART50-CHATBOT","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Tell EU users they are interacting with an AI system","su":"Inform EU users clearly that they are interacting with an AI system unless it is obvious from context. In application since 2 August 2026.","ac":"Add a clear AI-interaction notice to chatbot and agent interfaces shown to EU users.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"In application since 2026-08-02","cc":false,"w":{"nexus":"market","features_any":["ai_chatbot"]},"rp":false,"c":[{"t":"Regulation (EU) 2024/1689: Artificial Intelligence Act (consolidated 27/07/2026)","u":"https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"},{"t":"Regulation (EU) 2026/1744: Digital Omnibus on AI","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202601744"}]},{"id":"EU-AIA-ART50-SYNTHETIC-MARKING","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Mark AI-generated synthetic content for the EU","su":"Providers of systems generating synthetic audio, image, video or text must mark outputs as AI-generated; the legacy-system marking duty applies from 2 December 2026.","ac":"Implement machine-readable marking (for example metadata or watermarking) on generated outputs and deepfake disclosures.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"Art. 50 from 2026-08-02; legacy systems from 2026-12-02","cc":false,"w":{"nexus":"market","features_any":["generative_ai_content"]},"rp":false,"c":[{"t":"Regulation (EU) 2024/1689: Artificial Intelligence Act (consolidated 27/07/2026)","u":"https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"},{"t":"Regulation (EU) 2026/1744: Digital Omnibus on AI","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202601744"}]},{"id":"EU-AIA-ART5-BANS","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Screen AI features against EU prohibited practices","su":"Prohibited AI practices have applied since 2 February 2025; new prohibitions on non-consensual intimate imagery and CSAM generation apply from 2 December 2026.","ac":"Document an Article 5 screening of every AI feature before EU launch.","ty":"statutory","r":"critical","cf":"VERIFIED","dl":"Since 2025-02-02; added bans from 2026-12-02","cc":true,"w":{"nexus":"market","features_any":["ai_chatbot","generative_ai_content","ai_automated_decisions","biometric_data"]},"rp":false,"c":[{"t":"Regulation (EU) 2024/1689: Artificial Intelligence Act (consolidated 27/07/2026)","u":"https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"},{"t":"Regulation (EU) 2026/1744: Digital Omnibus on AI","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202601744"}]},{"id":"EU-AIA-ART4-LITERACY","j":"EU","p":null,"jn":"European Union (supranational)","ti":"AI literacy for staff operating AI systems","su":"Providers and deployers of AI systems must take measures to ensure a sufficient level of AI literacy among staff dealing with AI systems (since 2 February 2025).","ac":"Run and record AI literacy training for relevant staff.","ty":"statutory","r":"low","cf":"VERIFIED","dl":"Since 2025-02-02","cc":false,"w":{"nexus":"market","features_any":["ai_chatbot","generative_ai_content","ai_automated_decisions"]},"rp":false,"c":[{"t":"Regulation (EU) 2024/1689: Artificial Intelligence Act (consolidated 27/07/2026)","u":"https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"}]},{"id":"EU-AIA-HIGHRISK-ANNEX3","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Prepare for EU high-risk AI obligations (Annex III)","su":"AI used in areas such as employment, credit scoring, education or essential services is high-risk; Annex III obligations were postponed and apply from 2 December 2027.","ac":"Classify use cases against Annex III and plan conformity work (risk management, data governance, human oversight).","ty":"statutory","r":"high","cf":"VERIFIED","dl":"From 2027-12-02","cc":true,"w":{"nexus":"market","features_any":["ai_automated_decisions"]},"rp":false,"c":[{"t":"Regulation (EU) 2024/1689: Artificial Intelligence Act (consolidated 27/07/2026)","u":"https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"},{"t":"Regulation (EU) 2026/1744: Digital Omnibus on AI","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202601744"}]},{"id":"EU-GDPR-CORE","j":"EU","p":null,"jn":"European Union (supranational)","ti":"GDPR lawful basis, privacy notice and records of processing","su":"Businesses offering goods or services to, or monitoring, people in the EU must have a lawful basis for processing, publish a transparent privacy notice and keep records of processing.","ac":"Map data flows, pick lawful bases, publish a privacy notice and maintain a record of processing activities (RoPA).","ty":"statutory","r":"high","cf":"VERIFIED","dl":"In force","cc":false,"w":{"nexus":"market","features_any":["collects_personal_data","user_accounts","ads_tracking_or_cookies"]},"rp":false,"c":[{"t":"Regulation (EU) 2016/679 (GDPR): Official ELI Landing Page","u":"https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"},{"t":"Regulation (EU) 2016/679 (GDPR): Official EUR-Lex Summary","u":"https://eur-lex.europa.eu/EN/legal-content/summary/general-data-protection-regulation-gdpr.html"}]},{"id":"EU-GDPR-ART27-REP","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Appoint an EU representative (non-EU companies)","su":"A controller or processor not established in the EU that is subject to the GDPR generally must designate a representative in the EU.","ac":"Designate an EU representative in writing unless an exemption applies.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"Before processing EU personal data","cc":false,"w":{"nexus":"market","features_any":["collects_personal_data","user_accounts"],"incorporated_outside":true},"rp":false,"c":[{"t":"Regulation (EU) 2016/679 (GDPR): Official ELI Landing Page","u":"https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"},{"t":"Regulation (EU) 2016/679 (GDPR): Official EUR-Lex Summary","u":"https://eur-lex.europa.eu/EN/legal-content/summary/general-data-protection-regulation-gdpr.html"}]},{"id":"EU-GDPR-CHILDREN","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Parental consent for children's data (13-16 by Member State)","su":"Where consent is the basis for offering online services directly to a child, parental consent is required below the Member State's digital age of consent (13 to 16).","ac":"Implement age assurance and parental consent where required; avoid profiling children for ads.","ty":"statutory","r":"critical","cf":"VERIFIED","dl":"In force","cc":true,"w":{"nexus":"market","features_any":["children_or_minors"]},"rp":false,"c":[{"t":"Regulation (EU) 2016/679 (GDPR): Official ELI Landing Page","u":"https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"}]},{"id":"EU-CRD-WITHDRAWAL","j":"EU","p":null,"jn":"European Union (supranational)","ti":"14-day right of withdrawal for EU consumers","su":"EU consumers generally have a 14-day right to withdraw from distance contracts, with specific rules for digital content and services.","ac":"Build withdrawal information, the model withdrawal form and refunds into checkout; capture the digital-content waiver correctly.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"In force","cc":false,"w":{"nexus":"market","customer_types":["B2C","B2B2C","mixed"],"features_any":["takes_payments","paid_subscriptions"]},"rp":false,"c":[{"t":"Directive 2011/83/EU: Consumer Rights Directive","u":"https://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ:L:2011:304:0064:0088:en:PDF"}]},{"id":"EU-PLD-SOFTWARE-LIABILITY","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Strict product liability for software, SaaS and AI","su":"From 9 December 2026 the revised Product Liability Directive treats software, SaaS and AI systems as products subject to no-fault liability for defects causing damage.","ac":"Review product safety processes, update security patching, document SBOM and update insurance and contracts.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"Applies from 2026-12-09 via national law","cc":true,"w":{"nexus":"market","customer_types":["B2C","B2B2C","mixed"],"features_any":["connected_device_or_software_product","ai_chatbot","generative_ai_content","cloud_saas_to_business"]},"rp":false,"c":[{"t":"Directive (EU) 2024/2853: Liability for Defective Products (new PLD)","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024L2853"}]},{"id":"EU-CRA-VULN-REPORTING","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Report actively exploited vulnerabilities (CRA)","su":"Manufacturers of products with digital elements placed on the EU market must report actively exploited vulnerabilities since 11 September 2026; full security-by-design and SBOM duties apply from 11 December 2027.","ac":"Set up vulnerability intake, triage and reporting; start producing an SBOM.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"Reporting since 2026-09-11; full application 2027-12-11","cc":true,"w":{"nexus":"market","features_any":["connected_device_or_software_product"]},"rp":false,"c":[{"t":"Regulation (EU) 2024/2847: Cyber Resilience Act","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202402847"}]},{"id":"EU-DATA-ACT-SWITCHING","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Cloud/SaaS switching terms and switching-fee ban","su":"Cloud and SaaS providers with EU customers must include Article 25 switching clauses and remove switching obstacles; switching charges are banned entirely from 12 January 2027.","ac":"Update MSAs/terms with switching and data-export clauses and remove exit fees.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"Since 2025-09-12; fee ban from 2027-01-12","cc":false,"w":{"nexus":"market","features_any":["cloud_saas_to_business"]},"rp":false,"c":[{"t":"Regulation (EU) 2023/2854 (Data Act): Official Summary","u":"https://eur-lex.europa.eu/EN/legal-content/summary/rules-on-fair-access-to-and-use-of-data-data-act.html"}]},{"id":"EU-EAA-ACCESSIBILITY","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Accessibility of e-commerce and covered digital services","su":"Since 28 June 2025 newly marketed e-commerce services, consumer banking services, e-books and other covered products must meet accessibility requirements (EN 301 549 gives a presumption of conformity).","ac":"Audit against EN 301 549 / WCAG and publish an accessibility statement.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"Since 2025-06-28","cc":false,"w":{"nexus":"market","customer_types":["B2C","B2B2C","mixed"],"features_any":["takes_payments","marketplace_or_ugc"]},"rp":false,"c":[{"t":"Directive (EU) 2019/882: European Accessibility Act","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32019L0882"}]},{"id":"EU-DSA-PLATFORM","j":"EU","p":null,"jn":"European Union (supranational)","ti":"Notice-and-action and transparency duties for platforms","su":"Hosting services and online platforms serving the EU have tiered duties such as notice-and-action, statements of reasons and terms transparency; the heaviest duties apply only to very large platforms (45 million EU users).","ac":"Implement content reporting, moderation statements of reasons and a single point of contact.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"In force","cc":false,"w":{"nexus":"market","features_any":["marketplace_or_ugc"]},"rp":false,"c":[{"t":"Regulation (EU) 2022/2065: Digital Services Act","u":"https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng"}]},{"id":"IN-DPDP-NOTICE-CONSENT","j":"IN","p":null,"jn":"India","ti":"DPDP notice and consent for Indian users","su":"Processing personal data of people in India (including from abroad when offering goods or services to them) needs a clear notice and consent or a narrow legitimate use; there is no general legitimate-interests ground. Substantive duties and penalties commence 13 May 2027.","ac":"Design consent capture and withdrawal, publish an itemised notice (option for 22 Eighth Schedule languages) and build erasure workflows.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"Substantive duties from 2027-05-13","cc":false,"w":{"nexus":"market","features_any":["collects_personal_data","user_accounts"]},"rp":false,"c":[{"t":"Gazette Notification G.S.R. 843(E): Commencement of the Digital Personal Data Protection Act, 2023","u":"https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf"},{"t":"Digital Personal Data Protection Rules, 2025: Official Portal","u":"https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa"},{"t":"Digital Personal Data Protection Act, 2023 (No. 22 of 2023)","u":"https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf"}]},{"id":"IN-DPDP-CHILDREN","j":"IN","p":null,"jn":"India","ti":"Verifiable parental consent for under-18s in India","su":"Processing data of children under 18 requires verifiable parental consent, and behavioural monitoring and targeted advertising directed at children are banned.","ac":"Age-gate, collect verifiable parental consent and disable tracking/targeted ads for minors.","ty":"statutory","r":"critical","cf":"VERIFIED","dl":"From 2027-05-13","cc":true,"w":{"nexus":"market","features_any":["children_or_minors"]},"rp":false,"c":[{"t":"Digital Personal Data Protection Act, 2023 (No. 22 of 2023)","u":"https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf"},{"t":"Gazette Notification G.S.R. 843(E): Commencement of the Digital Personal Data Protection Act, 2023","u":"https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf"}]},{"id":"IN-CERTIN-6H-REPORTING","j":"IN","p":null,"jn":"India","ti":"Report cyber incidents to CERT-In within 6 hours; keep 180-day logs in India","su":"Covered cyber incidents (Annexure I types) must be reported to CERT-In within 6 hours of noticing; ICT logs must be kept for a rolling 180 days in India; clocks must sync to NIC/NPL NTP; a point of contact must be designated. Foreign entities serving Indian users are not carved out.","ac":"Add CERT-In to the incident playbook, configure 180-day log retention in India and designate a PoC.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"6 hours from noticing the incident","cc":false,"w":{"nexus":"market"},"rp":false,"c":[{"t":"CERT-In Directions No. 20(3)/2022-CERT-In under section 70B(6) of the IT Act, 2000","u":"https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"},{"t":"CERT-In: Extension of Timelines for MSMEs and Validation (27 June 2022)","u":"https://www.cert-in.org.in/PDF/CERT-In_directions_extension_MSMEs_and_validation_27.06.2022.pdf"}]},{"id":"IN-ECOMM-2026-DARK-PATTERNS","j":"IN","p":null,"jn":"India","ti":"Avoid dark patterns and display an annual self-audit certificate (India)","su":"Comply with the 13 specified dark-pattern prohibitions (including Subscription Trap and SaaS Billing), join National Consumer Helpline convergence, and prominently display an annual dark-pattern self-audit certificate starting 1 January 2027.","ac":"Audit pricing, trials, cancellation and review flows; schedule the annual self-audit.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"From 2027-01-01","cc":true,"w":{"nexus":"market","customer_types":["B2C","B2B2C","mixed"],"features_any":["takes_payments","paid_subscriptions","marketplace_or_ugc"]},"rp":false,"c":[{"t":"Consumer Protection (E-Commerce) (Amendment) Rules, 2026 (G.S.R. 789(E))","u":"https://consumeraffairs.gov.in/public/upload/files/E%20Commerce%20Amendment%20Rules%202026_1789127949.pdf"},{"t":"Guidelines for Prevention and Regulation of Dark Patterns, 2023","u":"https://consumeraffairs.gov.in/public/upload/files/The%20Guidelines%20for%20Prevention%20and%20Regulation%20of%20Dark%20Patterns%2C%202023_1732707717.pdf"}]},{"id":"IN-OIDAR-GST","j":"IN","p":null,"jn":"India","ti":"18% IGST on foreign B2C digital services (zero threshold)","su":"Foreign suppliers of online digital services to unregistered Indian consumers are reported to owe 18% IGST from the first rupee.","ac":"Assess OIDAR registration or use a Merchant of Record.","ty":"statutory","r":"high","cf":"SECONDARY SOURCE ONLY","dl":"From first sale","cc":true,"w":{"nexus":"market","customer_types":["B2C","B2B2C","mixed"],"features_any":["takes_payments","paid_subscriptions"],"incorporated_outside":true},"rp":false,"c":[]},{"id":"IN-LABOUR-CODES","j":"IN","p":null,"jn":"India","ti":"Comply with India's four Labour Codes when hiring","su":"All four Labour Codes are in force from 21 November 2025, including appointment-letter, wage and social-security duties.","ac":"Issue appointment letters, register for social security (EPF etc.) and classify workers correctly.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"Since 2025-11-21","cc":false,"w":{"nexus":"employees","features_any":["has_employees","uses_contractors"]},"rp":false,"c":[{"t":"Gazette Notification S.O. 5322(E): Code on Wages commencement","u":"https://egazette.gov.in/WriteReadData/2025/267885.pdf"},{"t":"Gazette Notification S.O. 5321(E): Occupational Safety, Health and Working Conditions Code commencement","u":"https://egazette.gov.in/WriteReadData/2025/267884.pdf"},{"t":"Gazette Notification S.O. 5319(E): Code on Social Security commencement","u":"https://egazette.gov.in/WriteReadData/2025/267882.pdf"}]},{"id":"IN-PN2-FDI-SCREENING","j":"IN","p":null,"jn":"India","ti":"Screen investors from land-border countries (India FDI)","su":"Investment into Indian companies from entities in countries sharing a land border with India needs government-route review; the 2026 Press Note revises this, with the FEMA notification pending.","ac":"Check beneficial ownership of all investors before issuing shares.","ty":"statutory","r":"high","cf":"PENDING / NOT YET IN FORCE","dl":"Before closing","cc":true,"w":{"nexus":"incorporation","features_any":["raising_capital","foreign_investors"]},"rp":false,"c":[{"t":"DPIIT Press Note No. 2 (2026 Series): Review of FDI Policy (Land Borders)","u":"https://www.dpiit.gov.in/static/uploads/2026/03/b9da5830b052c2f2d788593e97d07c63.pdf"}]},{"id":"US-83B-ELECTION","j":"US","p":null,"jn":"United States (federal)","ti":"File the § 83(b) election within 30 days","su":"Founders receiving restricted (vesting) stock must file an 83(b) election within 30 days of the transfer to avoid tax on later appreciation as it vests.","ac":"File IRS Form 15620 (or a written statement) and keep proof of mailing.","ty":"statutory","r":"critical","cf":"VERIFIED","dl":"Within 30 days of the restricted stock transfer","cc":false,"w":{"nexus":"incorporation","features_any":["founder_equity_vesting"]},"rp":false,"c":[{"t":"IRS Form 15620: Section 83(b) Election (Rev. April 2025)","u":"https://www.irs.gov/pub/irs-pdf/f15620.pdf"}]},{"id":"US-COPPA-16CFR312-2025","j":"US","p":null,"jn":"United States (federal)","ti":"COPPA: parental consent and data limits for children under 13","su":"Operators of services directed to children under 13, or with actual knowledge of collecting their data, must get verifiable parental consent, keep a written security program and retention policy, and get separate consent before disclosing children's data for ads or AI training. Full compliance since 22 April 2026.","ac":"Apply the 16 CFR 312.2 directed-to-children test, implement VPC and written policies.","ty":"statutory","r":"critical","cf":"VERIFIED","dl":"Full compliance since 2026-04-22","cc":true,"w":{"nexus":"market","features_any":["children_or_minors"]},"rp":false,"c":[{"t":"Children's Online Privacy Protection Rule Amendments (90 FR 16918, 16 CFR 312)","u":"https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule"},{"t":"FTC COPPA Enforcement Policy Statement on Age-Verification Technology","u":"https://www.ftc.gov/system/files/ftc_gov/pdf/coppa-age-verification-policy-statement.pdf"}]},{"id":"US-FTC-REVIEWS-ENDORSEMENTS","j":"US","p":null,"jn":"United States (federal)","ti":"No fake reviews; disclose material connections with endorsers","su":"FTC rules prohibit fake or AI-generated fake reviews and require clear disclosure of material connections between brands and endorsers or influencers.","ac":"Review influencer contracts, review-gating and testimonial practices.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"In force","cc":false,"w":{"nexus":"market","features_any":["reviews_or_influencer_marketing"]},"rp":false,"c":[{"t":"eCFR: 16 CFR 255 (Endorsements), 16 CFR 465 (Reviews), 31 CFR 800 (CFIUS), 45 CFR 164 (HIPAA), 15 CFR 740.17 (EAR)","u":"https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255"}]},{"id":"US-CFIUS-SCREENING","j":"US","p":null,"jn":"United States (federal)","ti":"Consider CFIUS review for foreign investors","su":"Foreign investment into US businesses dealing with critical technology, critical infrastructure or sensitive personal data can require CFIUS filings.","ac":"Screen investors and the business's technology and data profile for CFIUS triggers.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"Before closing (mandatory filings in some cases)","cc":true,"w":{"nexus":"incorporation","features_any":["foreign_investors"]},"rp":false,"c":[{"t":"eCFR: 16 CFR 255 (Endorsements), 16 CFR 465 (Reviews), 31 CFR 800 (CFIUS), 45 CFR 164 (HIPAA), 15 CFR 740.17 (EAR)","u":"https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255"}]},{"id":"US-CTA-BOI-ENDED","j":"US","p":null,"jn":"United States (federal)","ti":"Do not file domestic BOI reports (requirement ended)","su":"Beneficial ownership (BOI) reporting for US domestic entities permanently ended on 14 August 2026. This is listed so you do not spend money on a repealed requirement.","ac":"No domestic BOI filing needed; confirm foreign reporting company rules if relevant.","ty":"statutory","r":"low","cf":"VERIFIED","dl":"Ended 2026-08-14","cc":false,"w":{"nexus":"incorporation"},"rp":true,"c":[{"t":"Treasury Press Release SB0603: FinCEN Permanently Ends Domestic BOI Reporting","u":"https://home.treasury.gov/news/press-releases/sb0603"}]},{"id":"US-CO-ADMT-2027","j":"US-CO","p":"US","jn":"Colorado (US)","ti":"Colorado ADMT notices for consequential decisions","su":"Colorado's SB 26-189 replaces the 2024 Colorado AI Act with notice, correction and vendor-documentation duties for automated decision-making technology in consequential decisions, reported to take effect 1 January 2027.","ac":"Inventory ADMT used in consequential decisions affecting Colorado residents; prepare notices.","ty":"statutory","r":"medium","cf":"PARTIALLY VERIFIED","dl":"Reported effective 2027-01-01","cc":true,"w":{"nexus":"market","features_any":["ai_automated_decisions"]},"rp":false,"c":[{"t":"Delaware General Corporation Law (Title 8 Ch. 1) and Colorado SB 26-189","u":"https://leg.colorado.gov/bills/sb26-189"}]},{"id":"UK-ECCTA-IDV","j":"UK","p":null,"jn":"United Kingdom","ti":"Verify identity of directors and PSCs at Companies House","su":"Directors and persons with significant control of UK companies must complete Companies House identity verification, mandatory from 18 November 2025.","ac":"Complete IDV for every director and PSC.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"Since 2025-11-18","cc":false,"w":{"nexus":"incorporation"},"rp":false,"c":[{"t":"ECCTA 2023 (Commencement No. 6) Regulations 2025 (SI 2025/1118) and DMCC (SI 2026/284)","u":"https://www.legislation.gov.uk/uksi/2025/1118"}]},{"id":"UK-DMCC-CONSUMER","j":"UK","p":null,"jn":"United Kingdom","ti":"Avoid unfair practices (fake reviews, drip pricing): CMA fines up to 10%","su":"Since 6 April 2025 the CMA can directly fine businesses up to 10% of global turnover for consumer-law breaches such as fake reviews and drip pricing.","ac":"Audit pricing display, reviews and subscription flows for UK consumers.","ty":"statutory","r":"high","cf":"PARTIALLY VERIFIED","dl":"Since 2025-04-06","cc":false,"w":{"nexus":"market","customer_types":["B2C","B2B2C","mixed"]},"rp":false,"c":[{"t":"ECCTA 2023 (Commencement No. 6) Regulations 2025 (SI 2025/1118) and DMCC (SI 2026/284)","u":"https://www.legislation.gov.uk/uksi/2025/1118"},{"t":"HMRC VCM33025 (Advance Subscription Agreements); GOV.UK VAT and IDV; CMA guidance; Ofcom roadmap","u":"https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm33025"}]},{"id":"UK-ERA-2025-UNFAIR-DISMISSAL","j":"UK","p":null,"jn":"United Kingdom","ti":"6-month unfair dismissal qualifying period from 2027","su":"From 1 January 2027 employees in Great Britain gain unfair-dismissal protection after 6 months, with uncapped awards.","ac":"Update probation and performance processes and employment contracts.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"From 2027-01-01","cc":false,"w":{"nexus":"employees","features_any":["has_employees"]},"rp":false,"c":[{"t":"Employment Rights Act 2025 (c. 36): Explanatory Notes","u":"https://www.legislation.gov.uk/ukpga/2025/36/pdfs/ukpgaen_20250036_en.pdf"},{"t":"Employment Rights Act 2025 (c. 36): Enacted text","u":"https://www.legislation.gov.uk/ukpga/2025/36/pdfs/ukpga_20250036_en.pdf?view=extent"}]},{"id":"UK-SEIS-ASA","j":"UK","p":null,"jn":"United Kingdom","ti":"Use SEIS/EIS-compliant Advance Subscription Agreements","su":"UK pre-seed rounds often use ASAs; to keep SEIS/EIS relief they must have no refund, no interest, no variation and a conversion longstop date.","ac":"Have the ASA reviewed against VCM33025 before signing.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"At signing","cc":true,"w":{"nexus":"incorporation","features_any":["raising_capital"]},"rp":false,"c":[{"t":"HMRC VCM33025 (Advance Subscription Agreements); GOV.UK VAT and IDV; CMA guidance; Ofcom roadmap","u":"https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm33025"}]},{"id":"CA-QC-LAW25-FRENCH","j":"CA-QC","p":"CA","jn":"Québec (Canada)","ti":"Québec privacy and French-language requirements","su":"Businesses collecting personal information of Québec residents must meet Law 25 duties (including parental consent for under-14s) and provide French versions of notices and terms.","ac":"Publish French-first privacy notice and terms; appoint a privacy officer.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"In force","cc":false,"w":{"nexus":"market","features_any":["collects_personal_data","user_accounts"]},"rp":false,"c":[{"t":"Québec Act respecting the protection of personal information in the private sector (CQLR c. P-39.1, amended by Law 25)","u":"https://legisquebec.gouv.qc.ca/en/showdoc/cs/p-39.1"}]},{"id":"AU-CSA2024-S27-RANSOMWARE","j":"AU","p":null,"jn":"Australia (federal)","ti":"Report ransomware payments to ASD (AUD 3M+ turnover)","su":"Businesses carrying on business in Australia with at least AUD 3M prior-year turnover (or SOCI entities) must report ransomware or cyber-extortion payments to ASD (72-hour clock and 60-penalty-unit civil cap per secondary guidance; verify exact statutory subsection).","ac":"Submit ransomware payment report via the ASD portal (cyber.gov.au).","ty":"statutory","r":"high","cf":"PARTIALLY VERIFIED","dl":"Within 72 hours of making payment or becoming aware payment was made (secondary confirmation)","cc":false,"w":{"nexus":"market","min_revenue_usd":2000000},"rp":false,"c":[{"t":"Factsheet: Mandatory Ransomware and Cyber Extortion Payment Reporting","u":"https://www.homeaffairs.gov.au/cyber-security-subsite/files/factsheet-ransomware-payment-reporting.pdf"},{"t":"Privacy Act 1988 (C2004A03712), CCA 2010 (C2004A00109), F2025L00278, Fair Work, OAIC","u":"https://www.legislation.gov.au/F2025L00278/asmade/text"}]},{"id":"AU-PRIVACY-TORT","j":"AU","p":null,"jn":"Australia (federal)","ti":"Statutory tort for serious invasions of privacy","su":"Since 10 June 2025 individuals can sue for serious invasions of privacy, even against small startups below the AUD 3M Privacy Act turnover cap.","ac":"Minimise intrusive data uses; review tracking, recording and sharing features.","ty":"statutory","r":"medium","cf":"PARTIALLY VERIFIED","dl":"Since 2025-06-10","cc":false,"w":{"nexus":"market","features_any":["collects_personal_data","user_accounts"]},"rp":false,"c":[{"t":"Privacy Act 1988 (C2004A03712), CCA 2010 (C2004A00109), F2025L00278, Fair Work, OAIC","u":"https://www.legislation.gov.au/F2025L00278/asmade/text"}]},{"id":"AU-PRIVACY-ADM-DISCLOSURE","j":"AU","p":null,"jn":"Australia (federal)","ti":"Disclose automated decision-making in the privacy policy","su":"From 10 December 2026, APP entities must disclose in their privacy policies the kinds of personal information used in automated decisions that significantly affect individuals.","ac":"Update the privacy policy with ADM disclosures.","ty":"statutory","r":"medium","cf":"PARTIALLY VERIFIED","dl":"From 2026-12-10","cc":false,"w":{"nexus":"market","features_any":["ai_automated_decisions"],"min_revenue_usd":2000000},"rp":false,"c":[{"t":"Privacy Act 1988 (C2004A03712), CCA 2010 (C2004A00109), F2025L00278, Fair Work, OAIC","u":"https://www.legislation.gov.au/F2025L00278/asmade/text"}]},{"id":"CN-AI-LABELING","j":"CN","p":null,"jn":"China (mainland)","ti":"Visible and metadata labels on AI-generated content (China)","su":"Since 1 September 2025 AI-generated synthetic content offered in China must carry visible and metadata labels.","ac":"Add visible labels and metadata markers to generated outputs served in China.","ty":"statutory","r":"high","cf":"PARTIALLY VERIFIED","dl":"Since 2025-09-01","cc":true,"w":{"nexus":"market","features_any":["generative_ai_content"]},"rp":false,"c":[{"t":"Personal Information Protection Law (reference English), MOJ Laws Portal, CNIPA, State Council GenAI notice","u":"http://en.npc.gov.cn.cdurl.cn/2021-12/29/c_694559.htm"}]},{"id":"CN-INCIDENT-1H-4H","j":"CN","p":null,"jn":"China (mainland)","ti":"Report major cyber incidents within 1 or 4 hours (China)","su":"Since 1 November 2025, relatively major incidents must be reported within 1 hour (CIIOs) or 4 hours (other network operators).","ac":"Add China reporting clocks to the incident playbook.","ty":"statutory","r":"high","cf":"PARTIALLY VERIFIED","dl":"1 hour (CIIO) / 4 hours (others)","cc":true,"w":{"nexus":"market"},"rp":false,"c":[{"t":"Personal Information Protection Law (reference English), MOJ Laws Portal, CNIPA, State Council GenAI notice","u":"http://en.npc.gov.cn.cdurl.cn/2021-12/29/c_694559.htm"}]},{"id":"CN-PIPL-CONSENT","j":"CN","p":null,"jn":"China (mainland)","ti":"PIPL consent (no legitimate-interests ground)","su":"China's PIPL has no general legitimate-interests ground, so processing usually relies on consent or a narrow enumerated basis; cross-border transfers face CAC thresholds.","ac":"Map lawful bases and transfer mechanisms before processing data of people in China.","ty":"statutory","r":"high","cf":"VERIFIED","dl":"In force","cc":true,"w":{"nexus":"market","features_any":["collects_personal_data","user_accounts"]},"rp":false,"c":[{"t":"Personal Information Protection Law (reference English), MOJ Laws Portal, CNIPA, State Council GenAI notice","u":"http://en.npc.gov.cn.cdurl.cn/2021-12/29/c_694559.htm"}]},{"id":"KR-AI-BASIC-LABELING","j":"KR","p":null,"jn":"South Korea","ti":"Advance notice and labeling of generative AI outputs (Korea)","su":"Since 22 January 2026 (with at least a one-year fine grace period) providers must give advance notice of AI use and label generative outputs; large foreign operators need a domestic representative.","ac":"Add AI notices and output labels for Korean users.","ty":"statutory","r":"medium","cf":"PARTIALLY VERIFIED","dl":"Since 2026-01-22 (fine grace period of at least one year)","cc":true,"w":{"nexus":"market","features_any":["ai_chatbot","generative_ai_content"]},"rp":false,"c":[]},{"id":"KR-NETWORK-24H","j":"KR","p":null,"jn":"South Korea","ti":"Report intrusions to MSIT/KISA within 24 hours (Korea)","su":"A 24-hour intrusion reporting clock to MSIT/KISA was codified from 1 October 2026, per Korean legal analysis.","ac":"Add the Korean reporting clock to the incident playbook.","ty":"statutory","r":"high","cf":"SECONDARY SOURCE ONLY","dl":"24 hours","cc":true,"w":{"nexus":"market"},"rp":false,"c":[]},{"id":"BR-LGPD-ART20-ADM","j":"BR","p":null,"jn":"Brazil","ti":"Right to review automated decisions (Brazil)","su":"Data subjects in Brazil can request review of decisions made solely by automated processing that affect their interests.","ac":"Provide a review channel and explanation of criteria for automated decisions.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"In force","cc":false,"w":{"nexus":"market","features_any":["ai_automated_decisions"]},"rp":false,"c":[{"t":"Lei Geral de Proteção de Dados Pessoais (LGPD), Law 13.709/2018","u":"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"}]},{"id":"BR-ANPD-SCC-TRANSFERS","j":"BR","p":null,"jn":"Brazil","ti":"Use unaltered ANPD SCCs for transfers out of Brazil","su":"International transfers of personal data from Brazil relying on standard clauses must use the ANPD's clauses without alteration.","ac":"Sign ANPD SCCs with foreign processors/cloud providers.","ty":"statutory","r":"medium","cf":"VERIFIED","dl":"In force","cc":false,"w":{"nexus":"market","features_any":["collects_personal_data","cross_border_data_transfer"]},"rp":false,"c":[{"t":"Regulation on International Transfer of Personal Data (ANPD Resolution 19/2024)","u":"http://www.gov.br/anpd/pt-br/centrais-de-conteudo/outros-documentos-e-publicacoes-institucionais/regulation-on-international-transfer-of-personal-data.pdf/@@display-file/file"}]},{"id":"BR-CDC-7DAY-WITHDRAWAL","j":"BR","p":null,"jn":"Brazil","ti":"7-day withdrawal right for Brazilian consumers","su":"Consumers in Brazil can withdraw from online purchases within 7 days.","ac":"Build withdrawal and refund flows for Brazilian consumers.","ty":"statutory","r":"high","cf":"SECONDARY SOURCE ONLY","dl":"7 days","cc":false,"w":{"nexus":"market","customer_types":["B2C","B2B2C","mixed"],"features_any":["takes_payments","paid_subscriptions"]},"rp":false,"c":[]},{"id":"GLOBAL-FOUNDER-IP-ASSIGNMENT","j":"INT","p":null,"jn":"All markets","ti":"Signed present-tense IP assignments from founders and contractors","su":"Missing founder or contractor IP assignments is a critical, hard-to-fix issue that blocks fundraising. Use present-tense assignment language and confidentiality terms.","ac":"Have every founder, employee and contractor sign IP assignment and confidentiality agreements; check prior employer/university IP policies.","ty":"contractual","r":"critical","cf":"VERIFIED","dl":"Before work starts and before any fundraise","cc":true,"w":{"nexus":"any"},"rp":false,"c":[]},{"id":"GLOBAL-PLATFORM-POLICIES","j":"INT","p":null,"jn":"All markets","ti":"Align with app store, cloud and LLM API policies","su":"Apple/Google store rules (ATT, Data Safety, billing) and LLM API acceptable-use policies are not law, but breaching them can mean instant suspension.","ac":"Check App Store, Google Play and LLM provider policies; keep declarations consistent with your privacy notice.","ty":"platform_policy","r":"medium","cf":"VERIFIED","dl":"Before submission/launch","cc":false,"w":{"nexus":"any","features_any":["user_accounts","ai_chatbot","generative_ai_content","takes_payments"]},"rp":false,"c":[]},{"id":"GLOBAL-PCI-HOSTED-CHECKOUT","j":"INT","p":null,"jn":"All markets","ti":"Minimise PCI-DSS scope with hosted, tokenised checkout","su":"PCI-DSS is an industry standard enforced by contract with your payment provider; a hosted tokenised checkout keeps card data out of your systems.","ac":"Use a hosted checkout from a licensed gateway and complete the relevant SAQ.","ty":"industry_standard","r":"medium","cf":"VERIFIED","dl":"Before taking card payments","cc":false,"w":{"nexus":"any","features_any":["takes_payments","paid_subscriptions"]},"rp":false,"c":[]},{"id":"GLOBAL-PAYMENTS-LICENSING","j":"INT","p":null,"jn":"All markets","ti":"Check payment, wallet and crypto licensing before launch","su":"Holding or moving customer funds, running a wallet or dealing in crypto-assets can require a licence (for example RBI PA, Canada RPAA, Singapore PSA, EU MiCA, US GENIUS Act). Launching unlicensed is critical risk.","ac":"Get a licensing analysis for each market or stay entirely behind a licensed provider.","ty":"statutory","r":"critical","cf":"VERIFIED","dl":"Before launch","cc":true,"w":{"nexus":"any","features_any":["payments_or_wallet_service","crypto_or_stablecoins"]},"rp":false,"c":[{"t":"RBI Master Direction on Regulation of Payment Aggregators (updated 11 Nov 2026)","u":"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896"},{"t":"Bank of Canada: Retail Payments Supervision FAQ","u":"https://www.bankofcanada.ca/2026/11/frequently-asked-questions-about-retail-payments-supervision/"},{"t":"Payment Services Regulations 2019 (S 810/2019)","u":"https://sso.agc.gov.sg/SL/PSA2019-S810-2019?DocDate=20230425&ValidDate=20230428&ViewType=Pdf&_=20230703200749"},{"t":"Regulation (EU) 2023/1114 (MiCA): Full HTML Text","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114"},{"t":"GENIUS Act (Public Law 119-27, S. 1582): Payment Stablecoins","u":"https://www.govinfo.gov/app/details/PLAW-119publ27"}]}],"up":[{"id":"UPD-EU-AI-OMNIBUS-2026","j":"EU","jn":"European Union (supranational)","d":"2026-07-27","k":"amendment_and_deadline_postponement","s":"Regulation (EU) 2026/1744 postponed Annex III high-risk AI application to 2 Dec 2027 and Annex I to 2 Aug 2028, added Art. 5(1)(ba)-(bb) NCIC/CSAM bans effective 2 Dec 2026, and extended SME simplifications to small mid-caps.","v":"VERIFIED","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202601744"},{"id":"UPD-EU-AI-ART50-2026","j":"EU","jn":"European Union (supranational)","d":"2026-08-02","k":"commencement","s":"EU AI Act general application, Article 50 transparency duties and GPAI fines apply.","v":"VERIFIED","u":"https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"},{"id":"UPD-EU-AI-BANS-2026-12","j":"EU","jn":"European Union (supranational)","d":"2026-12-02","k":"commencement","s":"New prohibitions on non-consensual intimate imagery and CSAM generation and legacy synthetic-content marking (Art. 111(4)) apply.","v":"VERIFIED","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202601744"},{"id":"UPD-EU-CRA-REPORTING-2026","j":"EU","jn":"European Union (supranational)","d":"2026-09-11","k":"commencement","s":"Cyber Resilience Act mandatory reporting of actively exploited vulnerabilities applies; full application follows on 11 Dec 2027.","v":"VERIFIED","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202402847"},{"id":"UPD-EU-PLD-2026","j":"EU","jn":"European Union (supranational)","d":"2026-12-09","k":"commencement","s":"Revised Product Liability Directive reaches its transposition and application date; software, SaaS and AI are products under strict liability.","v":"VERIFIED","u":"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024L2853"},{"id":"UPD-EU-DATA-ACT-FEES-2027","j":"EU","jn":"European Union (supranational)","d":"2027-01-12","k":"scheduled_commencement","s":"EU Data Act total ban on cloud switching charges applies.","v":"VERIFIED","u":"https://eur-lex.europa.eu/EN/legal-content/summary/rules-on-fair-access-to-and-use-of-data-data-act.html"},{"id":"UPD-IN-DPDP-COMMENCEMENT-2025","j":"IN","jn":"India","d":"2025-11-13","k":"commencement","s":"DPDP Rules 2025 notified; Data Protection Board provisions commence. Consent Manager framework follows on 13 Nov 2026 and substantive duties and penalties on 13 May 2027.","v":"VERIFIED","u":"https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf"},{"id":"UPD-IN-DPDP-CONSENT-MGR-2026","j":"IN","jn":"India","d":"2026-11-13","k":"commencement","s":"DPDP Consent Manager registration framework takes effect (MeitY portal launched 14 Nov 2026 per secondary coverage).","v":"VERIFIED","u":"https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa"},{"id":"UPD-IN-ITA-2025","j":"IN","jn":"India","d":"2026-04-01","k":"repeal_and_replacement","s":"Income-tax Act, 2025 replaces the Income-tax Act, 1961 from Tax Year 2026-27.","v":"VERIFIED","u":"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"},{"id":"UPD-IN-LABOUR-CODES-2025","j":"IN","jn":"India","d":"2025-11-21","k":"commencement","s":"All four Labour Codes brought into force.","v":"VERIFIED","u":"https://egazette.gov.in/WriteReadData/2025/267885.pdf"},{"id":"UPD-IN-ECOMM-2026","j":"IN","jn":"India","d":"2027-01-01","k":"new_rules_notified","s":"Consumer Protection (E-Commerce) Amendment Rules 2026 notified: 13 dark-pattern prohibitions and annual self-audit certificates from 1 Jan 2027.","v":"VERIFIED","u":"https://consumeraffairs.gov.in/public/upload/files/E%20Commerce%20Amendment%20Rules%202026_1789127949.pdf"},{"id":"UPD-IN-PN2-2026","j":"IN","jn":"India","d":"2026-03-15","k":"policy_notice_pending_notification","s":"DPIIT Press Note 2 (2026) revises land-border FDI review; the FEMA notification was still pending at the cut-off.","v":"PENDING / NOT YET IN FORCE","u":"https://www.dpiit.gov.in/static/uploads/2026/03/b9da5830b052c2f2d788593e97d07c63.pdf"},{"id":"UPD-US-COPPA-2026","j":"US","jn":"United States (federal)","d":"2026-04-22","k":"compliance_date","s":"Amended COPPA Rule reaches full operator compliance.","v":"VERIFIED","u":"https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule"},{"id":"UPD-US-BOI-ENDED-2026","j":"US","jn":"United States (federal)","d":"2026-08-14","k":"repeal","s":"FinCEN permanently ended Corporate Transparency Act BOI reporting for US domestic entities.","v":"VERIFIED","u":"https://home.treasury.gov/news/press-releases/sb0603"},{"id":"UPD-US-CO-SB26-189","j":"US-CO","jn":"Colorado (US)","d":"2027-01-01","k":"repeal_and_replacement","s":"Colorado SB 26-189 signed, replacing the 2024 Colorado AI Act with an ADMT notice regime reported to take substantive effect 1 Jan 2027.","v":"PARTIALLY VERIFIED","u":"https://leg.colorado.gov/bills/sb26-189"},{"id":"UPD-UK-IDV-2025","j":"UK","jn":"United Kingdom","d":"2025-11-18","k":"commencement","s":"Companies House identity verification for directors and PSCs becomes mandatory.","v":"VERIFIED","u":"https://www.legislation.gov.uk/uksi/2025/1118"},{"id":"UPD-UK-DUAA-2026","j":"UK","jn":"United Kingdom","d":"2026-02-05","k":"commencement","s":"Principal provisions of the Data (Use and Access) Act 2025 commence.","v":"PARTIALLY VERIFIED","u":"https://www.legislation.gov.uk/uksi/2026/1167"},{"id":"UPD-UK-ERA-2027","j":"UK","jn":"United Kingdom","d":"2027-01-01","k":"scheduled_commencement","s":"Unfair-dismissal qualifying period cut to 6 months with uncapped awards.","v":"VERIFIED","u":"https://www.legislation.gov.uk/ukpga/2025/36/pdfs/ukpgaen_20250036_en.pdf"},{"id":"UPD-CA-DST-REPEAL-2026","j":"CA","jn":"Canada (federal)","d":"2026-03-26","k":"repeal","s":"Canada retroactively repealed its Digital Services Tax.","v":"PARTIALLY VERIFIED","u":"https://laws-lois.justice.gc.ca/eng/acts/p-8.6/"},{"id":"UPD-AU-RANSOMWARE-2026","j":"AU","jn":"Australia (federal)","d":"2026-01-01","k":"enforcement_phase","s":"Ransomware payment reporting moves into full compliance enforcement.","v":"PARTIALLY VERIFIED","u":"https://www.homeaffairs.gov.au/cyber-security-subsite/files/factsheet-ransomware-payment-reporting.pdf"},{"id":"UPD-AU-ADM-2026","j":"AU","jn":"Australia (federal)","d":"2026-12-10","k":"commencement","s":"Privacy Act ADM privacy-policy disclosure duties take effect for APP entities.","v":"PARTIALLY VERIFIED","u":"https://www.legislation.gov.au/F2025L00278/asmade/text"},{"id":"UPD-CN-INCIDENT-2025","j":"CN","jn":"China (mainland)","d":"2025-11-01","k":"commencement","s":"China Cybersecurity Incident Reporting Measures take effect (1-hour/4-hour clocks).","v":"PARTIALLY VERIFIED","u":"http://en.npc.gov.cn.cdurl.cn/2021-12/29/c_694559.htm"},{"id":"UPD-KR-AI-BASIC-2026","j":"KR","jn":"South Korea","d":"2026-01-22","k":"commencement","s":"Korea AI Basic Act and Enforcement Decree enter into force (at least one-year fine grace period).","v":"PARTIALLY VERIFIED","u":null},{"id":"UPD-KR-NETWORK-2026","j":"KR","jn":"South Korea","d":"2026-10-01","k":"amendment","s":"Network Act codifies a 24-hour intrusion reporting clock.","v":"SECONDARY SOURCE ONLY","u":null},{"id":"UPD-BR-PL2338-DRAFT","j":"BR","jn":"Brazil","d":null,"k":"draft_bill_status","s":"Brazil AI Bill PL 2338/2023 remains pending in the Chamber of Deputies. Not law.","v":"DRAFT / PROPOSED","u":null},{"id":"UPD-US-CIRCIA-PENDING","j":"US","jn":"United States (federal)","d":null,"k":"pending_final_rule","s":"CISA CIRCIA final rule still pending; not currently enforceable.","v":"PENDING / NOT YET IN FORCE","u":"https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia"}]}</script>
+<script>
+{
+const KB=JSON.parse(document.getElementById("kb").textContent);
+const OB=KB.ob||[],UP=KB.up||[],N=KB.counts||{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const EU=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE"];
+const PARENT={"US-CO":"US","US-DE":"US","CA-QC":"CA","AE-DIFC":"AE","AE-ADGM":"AE"};
+const MARKETS=[["IN","India"],["US","United States"],["EU","European Union"],["DE","Germany"],["UK","United Kingdom"],["CA","Canada"],["SG","Singapore"],["AU","Australia"],["CN","China"],["AE","UAE"],["JP","Japan"],["KR","South Korea"],["BR","Brazil"]];
+const FEATS=[["collects_personal_data","Personal data"],["user_accounts","User accounts"],["children_or_minors","Users under 18"],["ai_chatbot","AI chatbot"],["generative_ai_content","Generative AI output"],["ai_automated_decisions","Automated decisions"],["takes_payments","Takes payments"],["paid_subscriptions","Subscriptions"],["payments_or_wallet_service","Holds customer funds"],["marketplace_or_ugc","Marketplace or UGC"],["reviews_or_influencer_marketing","Reviews or influencers"],["cloud_saas_to_business","B2B cloud/SaaS"],["connected_device_or_software_product","Installed software or device"],["has_employees","Employees"],["founder_equity_vesting","Vesting founder stock"],["raising_capital","Raising capital"],["foreign_investors","Foreign investors"]];
+const BANDS={under_500k:[0,5e5],"500k_to_2m":[5e5,2e6],"2m_to_10m":[2e6,1e7],over_50m:[5e7,null]};
+const BADGE={statutory:"Statutory",contractual:"Contractual",platform_policy:"Platform policy",industry_standard:"Industry standard",recommended_practice:"Recommended practice"};
+const CONF={"VERIFIED":"Verified","PARTIALLY VERIFIED":"Partially verified","SECONDARY SOURCE ONLY":"Secondary source only","PENDING / NOT YET IN FORCE":"Pending","DRAFT / PROPOSED":"Draft"};
+const RO={critical:0,high:1,medium:2,low:3};
+const STL=["Likely applies","Possible","Need more facts"];
+const up=j=>{const o=[j];if(EU.includes(j))o.push("EU");if(PARENT[j])o.push(PARENT[j]);return o};
+function evalOb(o,s){
+  const w=o.w||{};let st=0;const q=[];
+  const inc=up(s.inc),tg=new Set(s.mk.flatMap(up));
+  if(w.nexus==="market"){if(!(tg.has(o.j)||inc.includes(o.j))){if(o.p&&(tg.has(o.p)||inc.includes(o.p))){st=1;q.push(`Do you have users or operations in ${o.jn}?`)}else return null}}
+  else if(w.nexus==="incorporation"||w.nexus==="employees"){if(!inc.includes(o.j)){if(o.p&&inc.includes(o.p))st=1;else return null}}
+  if(w.incorporated_outside&&inc.includes(o.j))return null;
+  if(w.features_any&&!w.features_any.some(f=>s.ft.includes(f)))return null;
+  if(w.customer_types){if(s.ct==="unknown"){st=2;q.push("Do you sell to consumers, businesses or both?")}else if(!w.customer_types.includes(s.ct))return null}
+  if(w.min_revenue_usd!==undefined){const b=BANDS[s.rv];if(!b){st=2;q.push("What is your annual revenue?")}else if(b[1]!==null&&b[1]<=w.min_revenue_usd)return null;else if(b[0]<w.min_revenue_usd)st=Math.max(st,1)}
+  if(/PENDING|DRAFT/.test(o.cf))st=Math.max(st,1);
+  return{st,q};
+}
+function match(s){const rows=[],qs=new Set();for(const o of OB){if(o.rp)continue;const e=evalOb(o,s);if(!e)continue;e.q.forEach(x=>qs.add(x));rows.push({o,e})}rows.sort((a,b)=>RO[a.o.r]-RO[b.o.r]||a.e.st-b.e.st);return{rows,qs}}
+
+/* stats */
+$("stats").innerHTML=[[N.sources,"official sources"],[N.instruments,"laws and rules"],[N.obligations,"founder obligations"],[N.jurisdictions,"jurisdictions mapped"]].map(x=>`<div><b>${esc(x[0])}</b>${x[1]}</div>`).join("");
+
+/* full finder */
+const EX={inc:"IN",mk:["IN","EU"],ct:"B2C",rv:"under_500k",ft:["ai_chatbot","paid_subscriptions","user_accounts","collects_personal_data"]};
+$("inc").innerHTML=MARKETS.filter(m=>m[0]!=="EU").map(m=>`<option value="${m[0]}">${m[1]}</option>`).join("");
+$("mk").innerHTML=MARKETS.map(m=>`<label class="chip"><input type="checkbox" name="mk" value="${m[0]}" id="mk-${m[0]}">${m[1]}</label>`).join("");
+$("ft").innerHTML=FEATS.map(f=>`<label class="chip"><input type="checkbox" name="ft" value="${f[0]}" id="ft-${f[0]}">${f[1]}</label>`).join("");
+function setState(s){$("inc").value=s.inc;$("ct").value=s.ct;$("rv").value=s.rv;document.querySelectorAll("[name=mk]").forEach(i=>i.checked=s.mk.includes(i.value));document.querySelectorAll("[name=ft]").forEach(i=>i.checked=s.ft.includes(i.value))}
+function getState(){return{inc:$("inc").value,ct:$("ct").value,rv:$("rv").value,mk:[...document.querySelectorAll("[name=mk]:checked")].map(i=>i.value),ft:[...document.querySelectorAll("[name=ft]:checked")].map(i=>i.value)}}
+function render(){
+  const s=getState();const{rows,qs}=match(s);
+  if(s.ft.some(f=>f.startsWith("ai_")||f==="generative_ai_content"))qs.add("Does the AI create images, audio or video, or support credit, hiring or health decisions?");
+  if(s.ft.includes("user_accounts")&&!s.ft.includes("children_or_minors"))qs.add("Can anyone under 18 sign up?");
+  const n=k=>rows.filter(r=>r.o.r===k).length;
+  $("tally").innerHTML=`<span><b>${rows.length}</b>to review</span><span><b>${n("critical")}</b>critical</span><span><b>${n("high")}</b>high</span>`;
+  $("list").innerHTML=rows.length?rows.map(({o,e})=>`<article class="ob"><div class="risk c-${esc(o.r)}">${esc(o.r)}</div><div><h3>${esc(o.ti)}</h3>
+  <div class="meta"><span class="tag ${o.ty==="statutory"?"st":""}">${esc(BADGE[o.ty]||o.ty)}</span><span class="tag">${esc(o.jn)}</span><span class="tag ${e.st?"ins":""}">${STL[e.st]}</span><span class="tag">${esc(CONF[o.cf]||o.cf)}</span>${o.cc?'<span class="tag">Requires local counsel</span>':""}</div>
+  <p>${esc(o.su)}</p><div class="cite">Timing: ${esc(o.dl)}${o.c.length?" · "+o.c.map(c=>`<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(" · "):(o.ty==="statutory"?" · No official source located; treat as secondary":" · Practice item, no statute cited")}</div></div></article>`).join(""):`<div class="empty">No seeded obligations match these facts. That is a gap in the knowledge base, not proof that no law applies.</div>`;
+  $("qs").innerHTML=qs.size?`<b>Questions the server would ask you next</b><ul>${[...qs].slice(0,5).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+}
+$("f").addEventListener("change",render);
+$("reset").addEventListener("click",()=>{setState(EX);render()});
+
+/* quick docket card */
+const QINC=[["IN","India"],["US","US"],["UK","UK"],["DE","EU"]];
+const QMK=[["IN","India"],["EU","EU"],["US","US"],["UK","UK"],["SG","Singapore"],["BR","Brazil"]];
+const QFT=[["data","Personal data",["collects_personal_data","user_accounts"]],["ai","AI chatbot",["ai_chatbot","generative_ai_content"]],["pay","Payments",["takes_payments","paid_subscriptions"]],["kids","Under-18 users",["children_or_minors"]],["staff","Employees",["has_employees"]],["raise","Raising money",["raising_capital","founder_equity_vesting"]]];
+$("q-inc").innerHTML=QINC.map((m,i)=>`<label class="chip"><input type="radio" name="qinc" value="${m[0]}" id="qi-${m[0]}"${i===0?" checked":""}>${m[1]}</label>`).join("");
+$("q-mk").innerHTML=QMK.map(m=>`<label class="chip"><input type="checkbox" name="qmk" value="${m[0]}" id="qm-${m[0]}"${m[0]==="IN"||m[0]==="EU"?" checked":""}>${m[1]}</label>`).join("");
+$("q-ft").innerHTML=QFT.map(f=>`<label class="chip"><input type="checkbox" name="qft" value="${f[0]}" id="qf-${f[0]}"${f[0]==="data"||f[0]==="ai"||f[0]==="pay"?" checked":""}>${f[1]}</label>`).join("");
+function quickState(){const inc=document.querySelector("[name=qinc]:checked")?.value||"IN";const mk=[...document.querySelectorAll("[name=qmk]:checked")].map(i=>i.value);const keys=[...document.querySelectorAll("[name=qft]:checked")].map(i=>i.value);const ft=QFT.filter(f=>keys.includes(f[0])).flatMap(f=>f[2]);return{inc,mk,ct:"B2C",rv:"under_500k",ft}}
+function quick(sync){
+  const s=quickState();const{rows}=match(s);const cr=rows.filter(r=>r.o.r==="critical").length;
+  $("q-n").innerHTML=`${rows.length}<small>obligations to review${cr?`, ${cr} critical`:""}</small>`;
+  $("q-top").innerHTML=rows.length?rows.slice(0,4).map(({o})=>`<li><span class="c-${esc(o.r)}">${esc(o.r)}</span>${esc(o.ti)}</li>`).join(""):"<li>No seeded obligation matches. Add a market or feature.</li>";
+  if(sync){setState(s);render()}
+  scene.active=new Set([...s.mk,s.inc==="DE"?"EU":s.inc]);
+}
+$("card").addEventListener("change",()=>{quick(true);scene.pulse()});
+$("card").addEventListener("submit",e=>e.preventDefault());
+
+/* consequences ledger: every figure checked against the linked primary or press source */
+const CASES=[
+ ["€1.2 billion","Irish Data Protection Commission · May 2023","Meta Platforms Ireland","Kept transferring EU users' personal data to the US without a valid transfer safeguard (GDPR Art. 46(1)), and was ordered to suspend the transfers.","Have a lawful transfer mechanism before personal data leaves the market. The server flags GDPR core duties for any startup with EU users.","https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland","DPC press release"],
+ ["$275 million","US Federal Trade Commission · Dec 2022","Epic Games (Fortnite)","Collected children's personal data without verifiable parental consent under COPPA. A separate $245 million went to refunds over dark patterns that drove unwanted purchases.","If anyone under 13 can use your product, parental consent comes first. US-COPPA is a critical-tier obligation in the server.","https://www.ftc.gov/news-events/news/press-releases/2022/12/fortnite-video-game-maker-epic-games-pay-more-half-billion-dollars-over-ftc-allegations","FTC press release"],
+ ["€30.5 million","Dutch Data Protection Authority · Sept 2024","Clearview AI","Built a facial-recognition database from scraped photos without a legal basis, ignored access requests and had no EU representative, though it had no office in the EU.","Being abroad is not a shield. The server checks for an EU representative when you are incorporated outside the EU.","https://www.autoriteitpersoonsgegevens.nl/en/current/dutch-dpa-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for-facial-recognition","Dutch DPA press release"],
+ ["£12.7 million","UK Information Commissioner's Office · 2023","TikTok","Let children under 13 use the service without parental consent and did too little to find and remove them. The fine became final in 2026 when TikTok withdrew its appeals.","Age checks and parental consent need to exist before launch, not after growth.","https://ico.org.uk/action-weve-taken/enforcement/2023/05/tiktok/","ICO enforcement notice"],
+ ["$157.5 million","Settled 2014 · disclosed in Snap's 2017 IPO filing","Snap Inc.","Paid in cash to settle a claim by an ousted early co-founder to a share of the company.","Put founder roles, equity, vesting and IP assignment in writing on day one. The server rates missing IP assignments as critical.","https://www.sec.gov/Archives/edgar/data/1564408/000119312517029199/d270216ds1.htm","Snap Form S-1"],
+ ["$7 million","California Department of Insurance · Nov 2016","Zenefits","Let unlicensed employees sell insurance and helped staff skip licensing coursework. Half the penalty was suspended on condition of future compliance.","Regulated activity needs the licence before launch. The server checks payments, wallet and crypto licensing; insurance is not seeded yet.","https://techcrunch.com/2016/11/28/zenefits-penalized-7-million-in-california-for-insurance-licensing-violations","TechCrunch report"],
+ ["₹10 lakh","India Central Consumer Protection Authority · Sept 2026","Rapido","Pre-ride prompts asking riders to pay more to get a ride were held misleading, unfair and a dark pattern under the 2023 guidelines.","India's dark-pattern rules apply to app flows, not just checkouts. The server tracks the 2026 self-audit certificate duty.","https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310526","PIB release"],
+ ["₹5 lakh","India Central Consumer Protection Authority · June 2026","PhysicsWallah","A ₹10 donation pre-selected at checkout, and courses advertised as free that required a phone number and email first.","Small, pre-ticked extras count. Regulators act on their own initiative.","https://newsonair.gov.in/ccpa-penalises-coaching-institute-software-company-for-dark-pattern-practices/","All India Radio report"]
+];
+$("ledger").innerHTML=CASES.map(c=>`<div class="row"><div class="amt">${esc(c[0])}<small>${esc(c[1])}</small></div><div><h3>${esc(c[2])}</h3><p>${esc(c[3])}</p><a href="${esc(c[5])}" target="_blank" rel="noopener" style="font-size:14px">${esc(c[6])}</a></div><p class="lesson"><b>For founders</b>${esc(c[4])}</p></div>`).join("");
+$("bars").innerHTML=[["UK DMCC Act",10],["EU AI Act, banned AI",7],["EU GDPR",4]].map(b=>`<div class="bar"><span>${b[0]}</span><span class="tr"><i style="width:${b[1]*10}%"></i></span><b>${b[1]}%</b></div>`).join("");
+
+/* tools, trust, coverage */
+const TOOLS=[["search_legal_sources","Find laws and guidance by topic, country and status"],["get_legal_instrument","Dates, phase-ins and amendments for one law"],["get_startup_obligations","Match your facts to obligations, with missing-fact questions"],["compare_jurisdictions","One topic across 2 to 5 countries, never a best-country ranking"],["build_founder_checklist","Seven launch gates, from pre-incorporation to expansion"],["check_legal_updates","What commenced, changed or was repealed since a date"],["get_official_document","The verified official PDF or page, with translation notice"],["prepare_questions_for_counsel","A lawyer-intake brief with citations, grouped by specialty"]];
+$("toolrows").innerHTML=TOOLS.map(t=>`<tr><td><code>${t[0]}</code></td><td>${t[1]}</td></tr>`).join("");
+const TRUST=[["Official citations",`${N.sources} official sources, ${N.direct} of them direct files. URLs are never guessed; missing sources are reported, not invented.`],["Verification tags","Verified, partially verified, secondary source only, pending, draft."],["Obligation badges","Statutory, contractual, platform policy, industry standard and recommended practice stay separate."],["Asks before guessing","Unknown facts return need-more-facts and the questions to ask."],["Dates done right","Publication, commencement and phase-in dates are stored separately."],["Drafts are not law","Pending bills are excluded by default; repealed rules are shown as not required."]];
+$("trust").innerHTML=TRUST.map(t=>`<tr><td><b>${t[0]}</b></td><td>${esc(t[1])}</td></tr>`).join("");
+const T=KB.tiers||{};
+$("tiers").innerHTML=[[T.tier_1_deep_dive,"Tier 1 deep dives","India, US, EU and five Member States, UK, Canada, Singapore, Australia, China, UAE, Japan, Korea, Brazil, with key subnational ids"],[T.tier_2_enhanced,"Tier 2 profiles","Secondary markets plus Hong Kong, Taiwan and the Cayman Islands; expect gaps"],["All","Tier 3 register","Every other state is recognised, and flagged as needing primary verification"]].map(t=>`<div class="tier"><b>${esc(t[0])}</b><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join("");
+
+/* updates timeline */
+const pad=n=>String(n).padStart(2,"0");
+const now=new Date();const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=d=>{const[y,m,dd]=d.split("-");return `${+dd} ${MON[+m-1]} ${y}`};
+const KIND=k=>String(k).replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
+const dated=UP.filter(u=>u.d).sort((a,b)=>b.d.localeCompare(a.d));
+let tf="all";
+function drawTl(){
+  let html="",marked=false;
+  for(const u of dated){const fut=u.d>today;if(tf==="fut"&&!fut||tf==="past"&&fut)continue;
+    if(!fut&&!marked&&tf==="all"){html+=`<li class="today" style="display:block">Today, ${fmt(today)}</li>`;marked=true}
+    html+=`<li class="${fut?"fut":""}"><time datetime="${esc(u.d)}">${fmt(u.d)}</time><div><div class="meta"><span class="tag">${esc(u.jn)}</span><span class="tag">${esc(KIND(u.k))}</span><span class="tag">${esc(CONF[u.v]||u.v)}</span></div><p>${esc(u.s)}${u.u?` <a href="${esc(u.u)}" target="_blank" rel="noopener">Source</a>`:""}</p></div></li>`}
+  $("tl").innerHTML=html||`<li class="today" style="display:block">Nothing in this range.</li>`;
+}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{tf=b.dataset.f;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawTl()}));
+drawTl();
+
+document.querySelectorAll(".copy-b").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent="Copy",1600)}));
+
+/* hero scene: constellation + HTML-in-Canvas docket card */
+const cv=$("stage"),card=$("card"),slot=$("slot"),hero=$("hero");
+const ctx=cv.getContext("2d");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let HIC=false;
+try{const p=document.createElement("canvas");p.setAttribute("content","drawable");HIC=p.content==="drawable"&&"drawElementImage" in CanvasRenderingContext2D.prototype&&"requestPaint" in HTMLCanvasElement.prototype}catch(e){HIC=false}
+const NODES=[["IN",.84,.12],["EU",.96,.34],["US",.58,.06],["UK",.99,.6],["SG",.92,.88],["BR",.62,.96],["CA",.74,.02],["AU",.8,.98],["JP",1,.16],["KR",.5,.9],["CN",.46,.2],["AE",.98,.8],["DE",.99,.47]];
+const scene={active:new Set(["IN","EU"]),ripples:[],pulse(){this.ripples.push(performance.now());if(this.ripples.length>4)this.ripples.shift();kick()}};
+let dpr=1,W=0,H=0,run=false,failed=0;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;const w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(HIC)card.style.width=slot.clientWidth+"px"}
+const probe=document.createElement("i");probe.style.display="none";hero.appendChild(probe);
+function col(v){probe.style.color=`var(${v})`;return getComputedStyle(probe).color||"#0c1a8a"}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+const padTop=()=>parseFloat(getComputedStyle(slot).paddingTop)||0;
+function cardRect(){const c=cv.getBoundingClientRect();if(!HIC){const k=card.getBoundingClientRect();return{x:k.left-c.left,y:k.top-c.top,w:k.width,h:k.height}}const s=slot.getBoundingClientRect();return{x:s.left-c.left,y:s.top-c.top+padTop(),w:s.width,h:card.offsetHeight}}
+function nodePos(n,r,i){
+  if(W<900){const top=i%2===0,row=NODES.filter((_,k)=>k%2===(top?0:1)),j=Math.floor(i/2);const step=(W-48)/Math.max(1,row.length-1);return[24+step*j,top?r.y-34:r.y+r.h+44]}
+  let x=r.x-90+(W-r.x+90)*n[1],y=30+(H-90)*n[2];
+  if(x>r.x-24&&x<r.x+r.w+24&&y>r.y-24&&y<r.y+r.h+24){y=n[2]<.5?r.y-34:r.y+r.h+40}return[Math.max(24,Math.min(W-24,x)),Math.max(18,Math.min(H-18,y))]}
+function paint(t){
+  size();ctx.setTransform(dpr,0,0,dpr,0,0);
+  const g=ctx.createLinearGradient(0,0,W*.4,H);const C1=col("--h1"),C2=col("--h2");g.addColorStop(0,C1);g.addColorStop(1,C2);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(255,255,255,.05)";ctx.lineWidth=1;for(let y=0.5;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  const r=cardRect(),cx=r.x+r.w/2,cy=r.y+r.h*.45,sec=t/1000;
+  if(HIC&&W>=900){try{const top=r.y+r.h+10;for(let k=0;k<6;k++){ctx.save();ctx.beginPath();ctx.rect(r.x-4,top+k*16,r.w+8,16);ctx.clip();ctx.translate(0,(r.y+r.h)*2+10);ctx.scale(1,-1);ctx.globalAlpha=.2*(1-k/6);ctx.drawElementImage(card,r.x,r.y);ctx.restore()}}catch(e){}}
+  ctx.font="600 13px Inter,system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  NODES.forEach((n,i)=>{const[x,y]=nodePos(n,r,i);const on=scene.active.has(n[0]);
+    const ex=Math.max(r.x,Math.min(r.x+r.w,x)),ey=Math.max(r.y,Math.min(r.y+r.h,y));const mx=(x+ex)/2+(cy-y)*.15,my=(y+ey)/2+(x-cx)*.08;
+    ctx.strokeStyle=on?"rgba(160,180,255,.75)":"rgba(255,255,255,.12)";ctx.lineWidth=on?1.5:1;ctx.setLineDash(on?[]:[3,5]);ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(mx,my,ex,ey);ctx.stroke();ctx.setLineDash([]);
+    if(on&&!reduce){for(let k=0;k<2;k++){const u=(sec*.35+k*.5+n[1])%1;const px=(1-u)**2*x+2*(1-u)*u*mx+u*u*ex,py=(1-u)**2*y+2*(1-u)*u*my+u*u*ey;ctx.fillStyle="rgba(255,232,120,.95)";ctx.beginPath();ctx.arc(px,py,2.2,0,7);ctx.fill()}}
+    ctx.fillStyle=on?"#ffffff":"rgba(255,255,255,.14)";ctx.beginPath();ctx.arc(x,y,on?17:14,0,7);ctx.fill();
+    if(on){ctx.strokeStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.arc(x,y,21+Math.sin(sec*2+n[1]*9)*2*(reduce?0:1),0,7);ctx.stroke()}
+    ctx.fillStyle=on?"#0c1a8a":"rgba(255,255,255,.7)";ctx.fillText(n[0],x,y+.5)});
+  if(HIC){
+    try{
+      const m=ctx.drawElementImage(card,r.x,r.y);if(m&&typeof m.toString==="function"&&m.a!==undefined)card.style.transform=m.toString();
+      if(!reduce){const p=((sec%7)/7)*1.6-.3;if(p>0&&p<1){const sy=r.y+r.h*p;ctx.save();rr(r.x,r.y,r.w,r.h,14);ctx.clip();const sg=ctx.createLinearGradient(0,sy-70,0,sy);sg.addColorStop(0,"rgba(20,40,200,0)");sg.addColorStop(1,"rgba(20,40,200,.10)");ctx.fillStyle=sg;ctx.fillRect(r.x,sy-70,r.w,70);ctx.fillStyle="rgba(20,40,200,.7)";ctx.fillRect(r.x,sy-1,r.w,2);ctx.restore()}}
+      failed=0;
+    }catch(e){if(++failed>3)fallback()}
+  }
+  for(const t0 of scene.ripples){const a=(t-t0)/900;if(a<0||a>1)continue;const s=a*40;ctx.strokeStyle=`rgba(255,232,120,${.6*(1-a)})`;ctx.lineWidth=2;rr(r.x-s,r.y-s,r.w+2*s,r.h+2*s,14+s);ctx.stroke()}
+}
+function frame(t){if(!run)return;HIC?cv.requestPaint():paint(t);requestAnimationFrame(frame)}
+function kick(){if(HIC)cv.requestPaint();else paint(performance.now())}
+function fallback(){HIC=false;document.documentElement.classList.remove("hic");cv.removeAttribute("content");card.removeAttribute("drawable");card.style.width="";card.style.transform="";slot.prepend(card);$("mode").innerHTML="<i></i>Docket card shown as standard HTML over the canvas";$("hicstatus").textContent="standard HTML fallback";kick()}
+if(HIC){
+  cv.setAttribute("content","drawable");card.setAttribute("drawable","");document.documentElement.classList.add("hic");
+  cv.appendChild(card);size();
+  new ResizeObserver(()=>{slot.style.height=(card.offsetHeight+96+padTop())+"px";kick()}).observe(card);
+  cv.onpaint=()=>paint(performance.now());
+  $("mode").innerHTML="<i></i>Live HTML drawn inside canvas with HTML-in-Canvas";$("hicstatus").textContent="supports HTML-in-Canvas, so the card is drawn inside the canvas";
+  let got=false;const once=()=>{got=true};cv.addEventListener("paint",once,{once:true});cv.requestPaint();setTimeout(()=>{if(!got)fallback()},1500);
+}else{$("hicstatus").textContent="no HTML-in-Canvas yet, so the card is standard HTML over the canvas"}
+const heroObs=new ResizeObserver(()=>kick());heroObs.observe(hero);
+if(!reduce){const vis=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(frame)}else if(!v)run=false});vis.observe(hero)}
+document.fonts?.ready.then(kick);
+
+setState(EX);render();quick(false);kick();
+}
+</script>
+</body>
+</html>

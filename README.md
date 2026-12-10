@@ -7,6 +7,8 @@
 ![read-only](https://img.shields.io/badge/tools-read--only-green)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
+**Website:** [notsointresting.github.io/startup-law-mcp](https://notsointresting.github.io/startup-law-mcp/) (live obligation finder, cited enforcement cases, legal-updates timeline)
+
 > ⚖️ **General information, not legal advice.** This server returns educational legal information from a curated knowledge base (research cut-off **9 December 2026**). It does not create an attorney-client relationship, does not guarantee compliance and may be out of date. Every response carries this disclaimer. Verify each citation against the official source and talk to qualified local counsel before signing agreements, publishing legal notices or making filings.
 
 ---
@@ -178,7 +180,8 @@ The seed data lives in [`data/`](data) as plain JSON, so it can be reviewed and 
 
 1. Edit the JSON in `data/`. Never infer dates, penalties, thresholds, URLs or verification levels; copy them from an official source.
 2. Run `npm run validate-data` (checks ids, references and date formats).
-3. Run `npm test`.
+3. Run `npm run build-site` to refresh the data snapshot embedded in the GitHub Pages site (`docs/index.html`).
+4. Run `npm test`.
 
 ## Development
 

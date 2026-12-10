@@ -1,0 +1,52 @@
+{
+  "pre_incorporation": [
+    {"task_id":"G1-PRIOR-IP","obligation_type":"contractual","risk_tier":"critical","action":"Confirm no conflict with current or former employer and university IP agreements before building.","evidence_artifact":"Founder IP conflict check notes","counsel_review":true},
+    {"task_id":"G1-TM-CLEARANCE","obligation_type":"recommended_practice","risk_tier":"medium","action":"Run a preliminary trademark and domain clearance search for the company and product names.","evidence_artifact":"Clearance search results","counsel_review":false},
+    {"task_id":"G1-FOUNDER-AGREEMENT","obligation_type":"contractual","risk_tier":"critical","action":"Agree equity split, 4-year vesting and IP assignment terms in writing.","evidence_artifact":"Signed founder agreement","counsel_review":true},
+    {"task_id":"G1-DOMICILE","obligation_type":"recommended_practice","risk_tier":"high","action":"Validate the entity's domicile and structure with tax and legal counsel.","evidence_artifact":"Structuring memo","counsel_review":true}
+  ],
+  "pre_data": [
+    {"task_id":"G2-DATA-MAP","obligation_type":"statutory","risk_tier":"high","action":"Map personal, sensitive and children's data flows and subprocessors.","evidence_artifact":"Data map / RoPA","counsel_review":false},
+    {"task_id":"G2-LAWFUL-BASIS","obligation_type":"statutory","risk_tier":"high","action":"Establish lawful bases per market (no general legitimate interest in India, UAE Mainland or China).","evidence_artifact":"Lawful basis register","counsel_review":true},
+    {"task_id":"G2-PRIVACY-NOTICE","obligation_type":"statutory","risk_tier":"high","action":"Publish a localized privacy notice.","evidence_artifact":"Published privacy notice","counsel_review":false},
+    {"task_id":"G2-COOKIE-CONSENT","obligation_type":"statutory","risk_tier":"medium","action":"Implement opt-in cookie/SDK consent where required.","evidence_artifact":"Consent banner configuration","counsel_review":false},
+    {"task_id":"G2-STORE-DECLARATIONS","obligation_type":"platform_policy","risk_tier":"medium","action":"Align Apple ATT and Google Play Data Safety declarations with actual data use.","evidence_artifact":"Store declarations","counsel_review":false},
+    {"task_id":"G2-DPAS","obligation_type":"contractual","risk_tier":"high","action":"Sign DPAs and transfer clauses (SCCs) with cloud and LLM API providers.","evidence_artifact":"Signed DPAs/SCCs","counsel_review":false}
+  ],
+  "pre_launch": [
+    {"task_id":"G3-CLICKWRAP-TOS","obligation_type":"contractual","risk_tier":"high","action":"Implement clickwrap Terms of Service (French-first in Québec).","evidence_artifact":"Terms + assent logs","counsel_review":true},
+    {"task_id":"G3-AI-SCREEN","obligation_type":"statutory","risk_tier":"critical","action":"Screen AI features for EU Art. 5 bans and Art. 50 / Korea / China labeling duties.","evidence_artifact":"AI feature screening memo","counsel_review":true},
+    {"task_id":"G3-DARK-PATTERNS","obligation_type":"statutory","risk_tier":"high","action":"Audit pricing, trials and reviews for dark patterns and drip pricing (India 2026 Rules, UK DMCC, US FTC).","evidence_artifact":"UX audit","counsel_review":false},
+    {"task_id":"G3-REGULATED-BOUNDARIES","obligation_type":"statutory","risk_tier":"critical","action":"Verify medical (SaMD) and financial-advice boundaries.","evidence_artifact":"Regulatory boundary memo","counsel_review":true},
+    {"task_id":"G3-SBOM","obligation_type":"contractual","risk_tier":"medium","action":"Generate an open-source SBOM and check OSS licence obligations (EU CRA/PLD relevance).","evidence_artifact":"SBOM","counsel_review":false},
+    {"task_id":"G3-INCIDENT-PLAYBOOK","obligation_type":"statutory","risk_tier":"high","action":"Stand up an incident playbook matching the shortest applicable clock (1h-72h), including CERT-In 180-day India logs where relevant.","evidence_artifact":"Incident response plan","counsel_review":false}
+  ],
+  "pre_payment": [
+    {"task_id":"G4-LICENSING","obligation_type":"statutory","risk_tier":"critical","action":"Confirm your payment gateway keeps you outside PA/PSP/RPAA/PSA/VASP licensing.","evidence_artifact":"Licensing analysis","counsel_review":true},
+    {"task_id":"G4-PCI","obligation_type":"industry_standard","risk_tier":"medium","action":"Use a hosted tokenized checkout to minimise PCI-DSS scope.","evidence_artifact":"PCI SAQ","counsel_review":false},
+    {"task_id":"G4-INDIRECT-TAX","obligation_type":"statutory","risk_tier":"high","action":"Evaluate remote B2C VAT/GST/OIDAR/US sales-tax registrations or use a Merchant of Record.","evidence_artifact":"Indirect tax matrix","counsel_review":true},
+    {"task_id":"G4-WITHDRAWAL-CANCEL","obligation_type":"statutory","risk_tier":"high","action":"Implement statutory withdrawal rights (EU 14 days, Brazil 7 days) and frictionless subscription cancellation.","evidence_artifact":"Checkout and cancellation flows","counsel_review":false}
+  ],
+  "pre_hiring": [
+    {"task_id":"G5-CLASSIFICATION","obligation_type":"statutory","risk_tier":"high","action":"Classify each worker as employee or contractor under the worker's local labour law.","evidence_artifact":"Classification memo","counsel_review":true},
+    {"task_id":"G5-IP-CONTRACTS","obligation_type":"contractual","risk_tier":"critical","action":"Use employment/contractor contracts with present-tense IP assignment and confidentiality.","evidence_artifact":"Signed contracts","counsel_review":false},
+    {"task_id":"G5-PAYROLL","obligation_type":"statutory","risk_tier":"high","action":"Register statutory payroll, social security (CPF/EPF/NI etc.) and work permits.","evidence_artifact":"Registrations","counsel_review":false},
+    {"task_id":"G5-POLICIES","obligation_type":"statutory","risk_tier":"medium","action":"Adopt mandatory local workplace policies (for example UK harassment, AU right to disconnect, India appointment letters).","evidence_artifact":"Policy set","counsel_review":false},
+    {"task_id":"G5-EOR-PE","obligation_type":"recommended_practice","risk_tier":"medium","action":"Evaluate EOR vs. subsidiary and permanent-establishment tax risk for foreign hires.","evidence_artifact":"EOR/PE analysis","counsel_review":true}
+  ],
+  "pre_fundraise": [
+    {"task_id":"G6-CAP-TABLE-IP","obligation_type":"recommended_practice","risk_tier":"critical","action":"Audit the cap table and confirm 100% signed founder/contractor IP assignments.","evidence_artifact":"Diligence folder","counsel_review":true},
+    {"task_id":"G6-83B","obligation_type":"statutory","risk_tier":"critical","action":"(US) Confirm IRC § 83(b) elections (IRS Form 15620) were filed within 30 days of restricted stock transfers.","evidence_artifact":"Filed 83(b) copies","counsel_review":false},
+    {"task_id":"G6-INSTRUMENT","obligation_type":"statutory","risk_tier":"high","action":"Use a jurisdiction-valid investment instrument (US SAFE, UK ASA, India CCPS/iSAFE, Korea K-SAFE, Brazil LC 182).","evidence_artifact":"Instrument review","counsel_review":true},
+    {"task_id":"G6-SOLICITATION","obligation_type":"statutory","risk_tier":"critical","action":"Avoid non-compliant public fundraising solicitation.","evidence_artifact":"Offering exemption analysis","counsel_review":true},
+    {"task_id":"G6-FDI","obligation_type":"statutory","risk_tier":"high","action":"Screen foreign investors under FDI regimes (CFIUS, India PN2 2026, EU FDI, Singapore SIRA).","evidence_artifact":"Investor screening","counsel_review":true},
+    {"task_id":"G6-VALUATION","obligation_type":"statutory","risk_tier":"medium","action":"Obtain a formal share valuation where required.","evidence_artifact":"Valuation report","counsel_review":false}
+  ],
+  "pre_expansion": [
+    {"task_id":"G7-NEXUS-AUDIT","obligation_type":"statutory","risk_tier":"high","action":"Run the six-branch territorial nexus audit: privacy, AI, e-commerce, tax, payments, labour/PE.","evidence_artifact":"Nexus audit","counsel_review":true},
+    {"task_id":"G7-LOCAL-REPS","obligation_type":"statutory","risk_tier":"medium","action":"Appoint mandatory local representatives (EU GDPR Art. 27, Korea PIPA/AI Basic Act, UK ECCTA IDV).","evidence_artifact":"Representative appointments","counsel_review":false},
+    {"task_id":"G7-TRANSFERS","obligation_type":"statutory","risk_tier":"high","action":"Execute transfer tools (EU SCCs, unaltered Brazil ANPD SCCs, China CAC thresholds).","evidence_artifact":"Transfer impact assessment","counsel_review":true},
+    {"task_id":"G7-LOCALIZE","obligation_type":"statutory","risk_tier":"medium","action":"Localize mandatory language and consumer rules (Québec French, Korean PIPA notice, India 22-language option).","evidence_artifact":"Localized notices","counsel_review":false},
+    {"task_id":"G7-LOCAL-COUNSEL","obligation_type":"recommended_practice","risk_tier":"medium","action":"Retain local counsel in each new market.","evidence_artifact":"Engagement letter","counsel_review":false}
+  ]
+}

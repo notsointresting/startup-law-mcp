@@ -1,0 +1,1615 @@
+[
+ {
+  "instrument_id": "IN-ACT-2023-22",
+  "jurisdiction_id": "IN",
+  "official_title": "Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+  "short_title": "DPDP Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "privacy",
+   "children"
+  ],
+  "issuing_authority": "Parliament of India / MeitY",
+  "status": "partially_commenced",
+  "publication_date": "2023-08-11",
+  "commencement_date": "2025-11-13",
+  "phase_in_dates": [
+   {
+    "date": "2025-11-13",
+    "scope": "Data Protection Board provisions (G.S.R. 843(E))"
+   },
+   {
+    "date": "2026-11-13",
+    "scope": "Consent Manager registration framework"
+   },
+   {
+    "date": "2027-05-13",
+    "scope": "Substantive Data Fiduciary duties and penalties"
+   }
+  ],
+  "source_ids": [
+   "SRC-IN-01",
+   "SRC-IN-04"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Section 3(b) reaches foreign processing connected with offering goods or services to Data Principals in India. No general legitimate-interests ground. Section 9: verifiable parental consent for under-18s; no behavioural monitoring or targeted ads directed at children. Penalty schedule amounts are PARTIALLY VERIFIED."
+ },
+ {
+  "instrument_id": "IN-RULES-2025-DPDP",
+  "jurisdiction_id": "IN",
+  "official_title": "Digital Personal Data Protection Rules, 2025",
+  "short_title": "DPDP Rules",
+  "instrument_type": "rules",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "MeitY",
+  "status": "partially_commenced",
+  "publication_date": "2025-11-13",
+  "commencement_date": "2025-11-13",
+  "phase_in_dates": [
+   {
+    "date": "2025-11-13",
+    "scope": "Board rules"
+   },
+   {
+    "date": "2026-11-13",
+    "scope": "Consent Manager registration (portal launched 14 Nov 2026 per secondary coverage)"
+   },
+   {
+    "date": "2027-05-13",
+    "scope": "Remaining substantive rules"
+   }
+  ],
+  "source_ids": [
+   "SRC-IN-02",
+   "SRC-IN-03"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "IN-CERTIN-DIR-2022",
+  "jurisdiction_id": "IN",
+  "official_title": "CERT-In Directions No. 20(3)/2022-CERT-In under section 70B(6) of the Information Technology Act, 2000",
+  "short_title": "CERT-In Directions",
+  "instrument_type": "directions",
+  "topic_tags": [
+   "cybersecurity"
+  ],
+  "issuing_authority": "CERT-In (MeitY)",
+  "status": "in_force",
+  "publication_date": "2022-04-28",
+  "source_ids": [
+   "SRC-IN-05",
+   "SRC-IN-06"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "6-hour reporting across Annexure I event types; 180-day rolling ICT logs kept in India; NTP sync; designated point of contact. No carve-out for foreign entities serving Indian users. MSME timeline extension issued 27 June 2022."
+ },
+ {
+  "instrument_id": "IN-ECOMM-AMEND-2026",
+  "jurisdiction_id": "IN",
+  "official_title": "Consumer Protection (E-Commerce) (Amendment) Rules, 2026 (G.S.R. 789(E))",
+  "short_title": "India E-Commerce Amendment Rules 2026",
+  "instrument_type": "rules",
+  "topic_tags": [
+   "consumer_ecommerce"
+  ],
+  "issuing_authority": "Department of Consumer Affairs",
+  "status": "enacted_not_in_force",
+  "publication_date": "2026-09-09",
+  "commencement_date": "2027-01-01",
+  "source_ids": [
+   "SRC-IN-07"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "13 specified dark-pattern prohibitions (including Subscription Trap and SaaS Billing), National Consumer Helpline convergence, annual dark-pattern self-audit certificate from 1 January 2027. Applies to platforms systematically offering goods or services in India."
+ },
+ {
+  "instrument_id": "IN-CCPA-DARKPATTERNS-2023",
+  "jurisdiction_id": "IN",
+  "official_title": "Guidelines for Prevention and Regulation of Dark Patterns, 2023",
+  "short_title": "CCPA Dark Patterns Guidelines",
+  "instrument_type": "guidelines",
+  "topic_tags": [
+   "consumer_ecommerce"
+  ],
+  "issuing_authority": "Central Consumer Protection Authority",
+  "status": "in_force",
+  "publication_date": "2023-11-30",
+  "commencement_date": "2023-11-30",
+  "source_ids": [
+   "SRC-IN-08"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "IN-LABOUR-CODES-2025",
+  "jurisdiction_id": "IN",
+  "official_title": "Code on Wages, Industrial Relations Code, OSHWC Code and Code on Social Security (commencement notifications)",
+  "short_title": "India Four Labour Codes",
+  "instrument_type": "commencement_notice",
+  "topic_tags": [
+   "employment"
+  ],
+  "issuing_authority": "Ministry of Labour and Employment",
+  "status": "in_force",
+  "publication_date": "2025-11-21",
+  "commencement_date": "2025-11-21",
+  "source_ids": [
+   "SRC-IN-09",
+   "SRC-IN-10",
+   "SRC-IN-11"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "All four Labour Codes in force from 21 November 2025, including appointment-letter requirements."
+ },
+ {
+  "instrument_id": "IN-ACT-2025-30",
+  "jurisdiction_id": "IN",
+  "official_title": "Income-tax Act, 2025 (No. 30 of 2025), as amended by the Finance Act, 2026",
+  "short_title": "Income-tax Act 2025",
+  "instrument_type": "act",
+  "topic_tags": [
+   "tax"
+  ],
+  "issuing_authority": "Parliament of India / CBDT",
+  "status": "in_force",
+  "commencement_date": "2026-04-01",
+  "repeals_or_replaces": [
+   "Income-tax Act, 1961"
+  ],
+  "source_ids": [
+   "SRC-IN-12"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Replaces the Income-tax Act, 1961 from Tax Year 2026-27. Both Equalisation Levies were abolished (2024-2025)."
+ },
+ {
+  "instrument_id": "IN-ACT-2026-04-FINANCE",
+  "jurisdiction_id": "IN",
+  "official_title": "The Finance Act, 2026 (No. 4 of 2026)",
+  "short_title": "Finance Act 2026",
+  "instrument_type": "act",
+  "topic_tags": [
+   "tax"
+  ],
+  "issuing_authority": "Parliament of India",
+  "status": "in_force",
+  "publication_date": "2026-03-30",
+  "source_ids": [
+   "SRC-IN-13"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "IN-ACT-2026-21-TOLA",
+  "jurisdiction_id": "IN",
+  "official_title": "Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026)",
+  "short_title": "TOLA 2026",
+  "instrument_type": "act",
+  "topic_tags": [
+   "tax"
+  ],
+  "issuing_authority": "Parliament of India",
+  "status": "in_force",
+  "publication_date": "2026-08-17",
+  "source_ids": [
+   "SRC-IN-14"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "IN-IGST-OIDAR",
+  "jurisdiction_id": "IN",
+  "official_title": "IGST on Online Information Database Access and Retrieval (OIDAR) services",
+  "short_title": "India OIDAR GST",
+  "instrument_type": "tax_rule",
+  "topic_tags": [
+   "tax"
+  ],
+  "issuing_authority": "CBIC / GST Council",
+  "status": "in_force",
+  "source_ids": [],
+  "verification_level": "SECONDARY SOURCE ONLY",
+  "notes": "18% IGST with zero threshold on foreign B2C digital services sold to unregistered Indian buyers. No official source in the handbook register; verify with a tax adviser."
+ },
+ {
+  "instrument_id": "IN-PN2-2026",
+  "jurisdiction_id": "IN",
+  "official_title": "DPIIT Press Note No. 2 (2026 Series): Review of FDI Policy (Land Borders)",
+  "short_title": "India Press Note 2 (2026)",
+  "instrument_type": "policy_notice",
+  "topic_tags": [
+   "foreign_investment",
+   "fundraising"
+  ],
+  "issuing_authority": "DPIIT",
+  "status": "pending",
+  "publication_date": "2026-03-15",
+  "source_ids": [
+   "SRC-IN-15"
+  ],
+  "verification_level": "PENDING / NOT YET IN FORCE",
+  "notes": "Press Note published; the corresponding FEMA notification was still pending at the 9 Dec 2026 cut-off."
+ },
+ {
+  "instrument_id": "IN-CRI-GUIDELINES-2025",
+  "jurisdiction_id": "IN",
+  "official_title": "Guidelines for Examination of Computer Related Inventions (CRIs), 2025",
+  "short_title": "India CRI Guidelines",
+  "instrument_type": "guidance",
+  "topic_tags": [
+   "ip"
+  ],
+  "issuing_authority": "Office of the CGPDTM",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-IN-16"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "IN-ACT-1957-14",
+  "jurisdiction_id": "IN",
+  "official_title": "The Copyright Act, 1957 (No. 14 of 1957)",
+  "short_title": "India Copyright Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "ip"
+  ],
+  "issuing_authority": "Parliament of India",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-IN-17"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "IN-CCI-COMBINATIONS",
+  "jurisdiction_id": "IN",
+  "official_title": "Competition Act, 2002: Combinations regime (CCI FAQs)",
+  "short_title": "India merger control",
+  "instrument_type": "guidance",
+  "topic_tags": [
+   "competition",
+   "fundraising"
+  ],
+  "issuing_authority": "Competition Commission of India",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-IN-18"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "IN-RBI-PA-MD",
+  "jurisdiction_id": "IN",
+  "official_title": "RBI Master Direction on Regulation of Payment Aggregators (updated 11 Nov 2026)",
+  "short_title": "RBI Payment Aggregator Directions",
+  "instrument_type": "master_direction",
+  "topic_tags": [
+   "payments_fintech"
+  ],
+  "issuing_authority": "Reserve Bank of India",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-IN-19"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "Official URL indexed but automated fetch blocked; text not re-verified."
+ },
+ {
+  "instrument_id": "IN-DPIIT-STARTUP",
+  "jurisdiction_id": "IN",
+  "official_title": "DPIIT Startup Recognition and Section 80-IAC tax exemption scheme",
+  "short_title": "Startup India recognition",
+  "instrument_type": "scheme",
+  "topic_tags": [
+   "tax",
+   "corporate"
+  ],
+  "issuing_authority": "DPIIT",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-IN-20"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "EU-REG-2024-1689",
+  "jurisdiction_id": "EU",
+  "official_title": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)",
+  "short_title": "EU AI Act",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "ai"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "partially_commenced_amended",
+  "publication_date": "2024-07-12",
+  "commencement_date": "2024-08-01",
+  "phase_in_dates": [
+   {
+    "date": "2025-02-02",
+    "scope": "Art. 4 AI literacy and Art. 5 original prohibited practices"
+   },
+   {
+    "date": "2025-08-02",
+    "scope": "Chapter V GPAI models and governance"
+   },
+   {
+    "date": "2026-07-27",
+    "scope": "Digital Omnibus on AI (Reg. (EU) 2026/1744) entry into force"
+   },
+   {
+    "date": "2026-08-02",
+    "scope": "General application, Art. 50 transparency, GPAI fines"
+   },
+   {
+    "date": "2026-12-02",
+    "scope": "Art. 5(1)(ba)-(bb) NCIC/CSAM bans and Art. 111(4) legacy synthetic-content marking"
+   },
+   {
+    "date": "2027-12-02",
+    "scope": "Annex III high-risk AI systems (postponed by Reg. 2026/1744)"
+   },
+   {
+    "date": "2028-08-02",
+    "scope": "Annex I regulated-product high-risk AI (postponed by Reg. 2026/1744)"
+   }
+  ],
+  "amended_by": [
+   "EU-REG-2026-1744"
+  ],
+  "source_ids": [
+   "SRC-EU-02",
+   "SRC-EU-01"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "EU-REG-2026-1744",
+  "jurisdiction_id": "EU",
+  "official_title": "Regulation (EU) 2026/1744 (Digital Omnibus on AI)",
+  "short_title": "EU AI Omnibus",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "ai"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2026-07-24",
+  "commencement_date": "2026-07-27",
+  "source_ids": [
+   "SRC-EU-01"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Postponed Annex III high-risk to 2 Dec 2027 and Annex I to 2 Aug 2028; added NCIC/CSAM prohibitions from 2 Dec 2026; extended SME simplifications to small mid-caps."
+ },
+ {
+  "instrument_id": "EU-REG-2024-2847",
+  "jurisdiction_id": "EU",
+  "official_title": "Regulation (EU) 2024/2847 (Cyber Resilience Act)",
+  "short_title": "EU CRA",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "cybersecurity",
+   "product_liability"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "partially_commenced",
+  "publication_date": "2024-11-20",
+  "phase_in_dates": [
+   {
+    "date": "2026-09-11",
+    "scope": "Mandatory manufacturer reporting of actively exploited vulnerabilities"
+   },
+   {
+    "date": "2027-12-11",
+    "scope": "Full application: security-by-design and SBOM obligations"
+   }
+  ],
+  "source_ids": [
+   "SRC-EU-03"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "EU-DIR-2024-2853",
+  "jurisdiction_id": "EU",
+  "official_title": "Directive (EU) 2024/2853 on liability for defective products",
+  "short_title": "EU Product Liability Directive (new)",
+  "instrument_type": "directive",
+  "topic_tags": [
+   "product_liability",
+   "ai"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2024-11-18",
+  "commencement_date": "2026-12-09",
+  "source_ids": [
+   "SRC-EU-04"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Transposition and application date 9 December 2026. Treats software, SaaS and AI systems as products subject to strict (no-fault) liability. National transposition laws apply."
+ },
+ {
+  "instrument_id": "EU-DIR-2024-2831",
+  "jurisdiction_id": "EU",
+  "official_title": "Directive (EU) 2024/2831 on improving working conditions in platform work",
+  "short_title": "EU Platform Work Directive",
+  "instrument_type": "directive",
+  "topic_tags": [
+   "employment"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "enacted_not_in_force",
+  "publication_date": "2024-11-11",
+  "source_ids": [
+   "SRC-EU-05"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Requires national transposition; check Member State law for the operative date."
+ },
+ {
+  "instrument_id": "EU-DIR-2022-2555",
+  "jurisdiction_id": "EU",
+  "official_title": "Directive (EU) 2022/2555 (NIS2 Directive)",
+  "short_title": "NIS2",
+  "instrument_type": "directive",
+  "topic_tags": [
+   "cybersecurity"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2022-12-27",
+  "source_ids": [
+   "SRC-EU-06"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Applies via national transposition to essential and important entities by sector and size."
+ },
+ {
+  "instrument_id": "EU-DIR-2019-790",
+  "jurisdiction_id": "EU",
+  "official_title": "Directive (EU) 2019/790 on copyright and related rights in the Digital Single Market",
+  "short_title": "CDSM Directive",
+  "instrument_type": "directive",
+  "topic_tags": [
+   "ip",
+   "ai"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2019-05-17",
+  "source_ids": [
+   "SRC-EU-07"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Text and data mining exceptions and rightsholder opt-outs relevant to AI training."
+ },
+ {
+  "instrument_id": "EU-DIR-2019-882",
+  "jurisdiction_id": "EU",
+  "official_title": "Directive (EU) 2019/882 (European Accessibility Act)",
+  "short_title": "European Accessibility Act",
+  "instrument_type": "directive",
+  "topic_tags": [
+   "accessibility",
+   "consumer_ecommerce"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2019-06-07",
+  "commencement_date": "2025-06-28",
+  "source_ids": [
+   "SRC-EU-08"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Applies since 28 June 2025 to newly marketed e-commerce services, consumer banking, e-books, operating systems and covered terminals. EN 301 549 gives a presumption of conformity."
+ },
+ {
+  "instrument_id": "EU-DIR-2016-943",
+  "jurisdiction_id": "EU",
+  "official_title": "Directive (EU) 2016/943 on the protection of trade secrets",
+  "short_title": "Trade Secrets Directive",
+  "instrument_type": "directive",
+  "topic_tags": [
+   "ip"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2016-06-15",
+  "source_ids": [
+   "SRC-EU-09"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "EU-DIR-2011-83",
+  "jurisdiction_id": "EU",
+  "official_title": "Directive 2011/83/EU on consumer rights",
+  "short_title": "Consumer Rights Directive",
+  "instrument_type": "directive",
+  "topic_tags": [
+   "consumer_ecommerce"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2011-11-22",
+  "source_ids": [
+   "SRC-EU-10"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "14-day right of withdrawal for distance contracts, with rules for digital content."
+ },
+ {
+  "instrument_id": "INT-COE-AI-CONVENTION",
+  "jurisdiction_id": "INT",
+  "official_title": "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law",
+  "short_title": "CoE AI Convention",
+  "instrument_type": "treaty",
+  "topic_tags": [
+   "ai"
+  ],
+  "issuing_authority": "Council of Europe",
+  "status": "in_force",
+  "publication_date": "2026-05-13",
+  "source_ids": [
+   "SRC-EU-11",
+   "SRC-INT-03"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "Ratification counts differ between official and secondary sources; binds states, not startups directly."
+ },
+ {
+  "instrument_id": "EU-REG-2016-679",
+  "jurisdiction_id": "EU",
+  "official_title": "Regulation (EU) 2016/679 (General Data Protection Regulation)",
+  "short_title": "GDPR",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "privacy",
+   "children"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2016-05-04",
+  "source_ids": [
+   "SRC-EU-12",
+   "SRC-EU-13"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Applies to non-EU businesses offering goods or services to, or monitoring, people in the EU. Art. 27 EU representative for non-EU controllers. Digital consent age 13 to 16 depending on Member State."
+ },
+ {
+  "instrument_id": "EU-REG-2022-2065",
+  "jurisdiction_id": "EU",
+  "official_title": "Regulation (EU) 2022/2065 (Digital Services Act)",
+  "short_title": "DSA",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "platform_content",
+   "consumer_ecommerce"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2022-10-27",
+  "source_ids": [
+   "SRC-EU-14"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Tiered duties for intermediary, hosting and online platform services; heaviest duties for VLOPs (45 million EU users)."
+ },
+ {
+  "instrument_id": "EU-REG-2023-2854",
+  "jurisdiction_id": "EU",
+  "official_title": "Regulation (EU) 2023/2854 (Data Act)",
+  "short_title": "EU Data Act",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "consumer_ecommerce",
+   "b2b_contracts"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2023-12-22",
+  "commencement_date": "2025-09-12",
+  "phase_in_dates": [
+   {
+    "date": "2025-09-12",
+    "scope": "General application, including Art. 25 cloud-switching contract terms"
+   },
+   {
+    "date": "2027-01-12",
+    "scope": "Total ban on switching charges"
+   }
+  ],
+  "source_ids": [
+   "SRC-EU-15"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Applies to EU and non-EU cloud/SaaS providers with EU customers. Exempts temporary non-production testing versions and custom single-client builds from switching rules."
+ },
+ {
+  "instrument_id": "EU-REG-2023-1114",
+  "jurisdiction_id": "EU",
+  "official_title": "Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA)",
+  "short_title": "MiCA",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "payments_fintech"
+  ],
+  "issuing_authority": "European Parliament and Council",
+  "status": "in_force",
+  "publication_date": "2023-06-09",
+  "source_ids": [
+   "SRC-EU-16"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "EU-DIR-2025-516",
+  "jurisdiction_id": "EU",
+  "official_title": "Council Directive (EU) 2025/516 (VAT in the Digital Age)",
+  "short_title": "ViDA",
+  "instrument_type": "directive",
+  "topic_tags": [
+   "tax"
+  ],
+  "issuing_authority": "Council of the EU",
+  "status": "partially_commenced",
+  "publication_date": "2025-03-25",
+  "source_ids": [
+   "SRC-EU-17"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Phased VAT changes for platforms and e-invoicing; check phase dates in the official text."
+ },
+ {
+  "instrument_id": "US-IRC-83B",
+  "jurisdiction_id": "US",
+  "official_title": "Internal Revenue Code § 83(b) election (IRS Form 15620)",
+  "short_title": "83(b) election",
+  "instrument_type": "tax_rule",
+  "topic_tags": [
+   "tax",
+   "fundraising",
+   "corporate"
+  ],
+  "issuing_authority": "Internal Revenue Service",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-US-01"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Must be filed within 30 days of a transfer of restricted (vesting) stock. Missing it is near-irreversible."
+ },
+ {
+  "instrument_id": "US-COPPA-16CFR312",
+  "jurisdiction_id": "US",
+  "official_title": "Children's Online Privacy Protection Rule, 16 CFR Part 312 (as amended, 90 FR 16918)",
+  "short_title": "COPPA Rule",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "privacy",
+   "children"
+  ],
+  "issuing_authority": "Federal Trade Commission",
+  "status": "in_force",
+  "publication_date": "2025-04-22",
+  "phase_in_dates": [
+   {
+    "date": "2026-04-22",
+    "scope": "Full operator compliance with the amended Rule"
+   }
+  ],
+  "source_ids": [
+   "SRC-US-06",
+   "SRC-US-02"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Children under 13. Amended Rule adds biometric identifiers, written security and retention programs, and separate verifiable parental consent before third-party disclosure for ads or AI training."
+ },
+ {
+  "instrument_id": "US-17USC",
+  "jurisdiction_id": "US",
+  "official_title": "Copyright Law of the United States (Title 17)",
+  "short_title": "US Copyright Act",
+  "instrument_type": "statute",
+  "topic_tags": [
+   "ip"
+  ],
+  "issuing_authority": "US Congress / US Copyright Office",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-US-03",
+   "SRC-US-08"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "US-HIPAA-45CFR164",
+  "jurisdiction_id": "US",
+  "official_title": "HIPAA Security and Privacy Rules (45 CFR Part 164)",
+  "short_title": "HIPAA",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "health",
+   "privacy"
+  ],
+  "issuing_authority": "HHS",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-US-09",
+   "SRC-US-04"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "US-CTA-BOI",
+  "jurisdiction_id": "US",
+  "official_title": "Corporate Transparency Act beneficial ownership information (BOI) reporting",
+  "short_title": "CTA BOI reporting",
+  "instrument_type": "statute",
+  "topic_tags": [
+   "corporate"
+  ],
+  "issuing_authority": "FinCEN / US Treasury",
+  "status": "repealed",
+  "source_ids": [
+   "SRC-US-05"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "BOI reporting for US domestic entities permanently ended 14 August 2026. Do not file domestic BOI reports. Foreign reporting companies: confirm current rules with counsel."
+ },
+ {
+  "instrument_id": "US-PL-119-27",
+  "jurisdiction_id": "US",
+  "official_title": "GENIUS Act (Public Law 119-27, S. 1582): payment stablecoins",
+  "short_title": "GENIUS Act",
+  "instrument_type": "statute",
+  "topic_tags": [
+   "payments_fintech"
+  ],
+  "issuing_authority": "US Congress",
+  "status": "in_force",
+  "publication_date": "2025-07-18",
+  "source_ids": [
+   "SRC-US-07"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "US-18USC1030",
+  "jurisdiction_id": "US",
+  "official_title": "Computer Fraud and Abuse Act, 18 U.S.C. § 1030",
+  "short_title": "CFAA",
+  "instrument_type": "statute",
+  "topic_tags": [
+   "cybersecurity"
+  ],
+  "issuing_authority": "US Congress",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-US-08"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "US-16CFR255",
+  "jurisdiction_id": "US",
+  "official_title": "FTC Endorsement Guides (16 CFR 255) and Rule on Consumer Reviews and Testimonials (16 CFR 465)",
+  "short_title": "FTC endorsements and reviews",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "consumer_ecommerce"
+  ],
+  "issuing_authority": "Federal Trade Commission",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-US-09"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "US-31CFR800",
+  "jurisdiction_id": "US",
+  "official_title": "CFIUS regulations (31 CFR Part 800)",
+  "short_title": "CFIUS",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "foreign_investment",
+   "fundraising"
+  ],
+  "issuing_authority": "US Treasury (CFIUS)",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-US-09"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "US-15CFR740-17",
+  "jurisdiction_id": "US",
+  "official_title": "Export Administration Regulations, 15 CFR 740.17 (encryption items)",
+  "short_title": "EAR encryption",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "trade_export"
+  ],
+  "issuing_authority": "Bureau of Industry and Security",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-US-09"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "US-SEC-REGCF",
+  "jurisdiction_id": "US",
+  "official_title": "SEC Regulation Crowdfunding",
+  "short_title": "Reg CF",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "fundraising"
+  ],
+  "issuing_authority": "US SEC",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-US-10"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "US-CIRCIA",
+  "jurisdiction_id": "US",
+  "official_title": "Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA) final rule",
+  "short_title": "CIRCIA",
+  "instrument_type": "rulemaking",
+  "topic_tags": [
+   "cybersecurity"
+  ],
+  "issuing_authority": "CISA",
+  "status": "pending",
+  "source_ids": [
+   "SRC-US-11"
+  ],
+  "verification_level": "PENDING / NOT YET IN FORCE",
+  "notes": "Final rule not in force at the 9 Dec 2026 cut-off. Do not treat as currently enforceable."
+ },
+ {
+  "instrument_id": "US-DE-DGCL",
+  "jurisdiction_id": "US-DE",
+  "official_title": "Delaware General Corporation Law (Title 8, Chapter 1)",
+  "short_title": "DGCL",
+  "instrument_type": "statute",
+  "topic_tags": [
+   "corporate"
+  ],
+  "issuing_authority": "Delaware General Assembly",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-US-12"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "US-CO-SB26-189",
+  "jurisdiction_id": "US-CO",
+  "official_title": "Colorado SB 26-189 (Automated Decision-Making Technology)",
+  "short_title": "Colorado ADMT law",
+  "instrument_type": "statute",
+  "topic_tags": [
+   "ai"
+  ],
+  "issuing_authority": "Colorado General Assembly",
+  "status": "enacted_not_in_force",
+  "assent_or_signature_date": "2026-05-14",
+  "commencement_date": "2027-01-01",
+  "repeals_or_replaces": [
+   "Colorado AI Act (SB 24-205)"
+  ],
+  "source_ids": [
+   "SRC-US-12"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "Signed 14 May 2026, replacing the 2024 Colorado AI Act with an ADMT notice, correction and vendor-documentation regime reported to take substantive effect 1 January 2027 (effective date from secondary sources)."
+ },
+ {
+  "instrument_id": "US-STATE-AI-TX-IL",
+  "jurisdiction_id": "US",
+  "official_title": "Texas TRAIGA (HB 149) and Illinois HB 3773 (AI in employment)",
+  "short_title": "Texas and Illinois AI laws",
+  "instrument_type": "statute",
+  "topic_tags": [
+   "ai",
+   "employment"
+  ],
+  "issuing_authority": "Texas and Illinois legislatures",
+  "status": "in_force",
+  "commencement_date": "2026-01-01",
+  "source_ids": [],
+  "verification_level": "SECONDARY SOURCE ONLY",
+  "notes": "Both reported effective 1 January 2026 per secondary trackers; no official source in the register."
+ },
+ {
+  "instrument_id": "UK-ACT-2025-36",
+  "jurisdiction_id": "UK",
+  "official_title": "Employment Rights Act 2025 (c. 36)",
+  "short_title": "Employment Rights Act 2025",
+  "instrument_type": "act",
+  "topic_tags": [
+   "employment"
+  ],
+  "issuing_authority": "UK Parliament",
+  "status": "partially_commenced",
+  "publication_date": "2025-12-18",
+  "phase_in_dates": [
+   {
+    "date": "2027-01-01",
+    "scope": "Unfair-dismissal qualifying period cut to 6 months; uncapped awards"
+   }
+  ],
+  "source_ids": [
+   "SRC-UK-01",
+   "SRC-UK-02"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Applies to Great Britain; Northern Ireland differs. Phasing details partly from secondary sources."
+ },
+ {
+  "instrument_id": "UK-ACT-2018-12",
+  "jurisdiction_id": "UK",
+  "official_title": "Data Protection Act 2018 (c. 12) and UK GDPR",
+  "short_title": "UK DPA 2018 / UK GDPR",
+  "instrument_type": "act",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "UK Parliament",
+  "status": "in_force",
+  "amended_by": [
+   "UK-DUAA-2025"
+  ],
+  "source_ids": [
+   "SRC-UK-03"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "UK-DUAA-2025",
+  "jurisdiction_id": "UK",
+  "official_title": "Data (Use and Access) Act 2025",
+  "short_title": "DUAA 2025",
+  "instrument_type": "act",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "UK Parliament",
+  "status": "partially_commenced",
+  "phase_in_dates": [
+   {
+    "date": "2026-02-05",
+    "scope": "Principal provisions commenced"
+   }
+  ],
+  "source_ids": [
+   "SRC-UK-05"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "Commencement No. 10 Regulations 2026 (SI 2026/1167) verified; 5 Feb 2026 principal commencement date from secondary analysis."
+ },
+ {
+  "instrument_id": "UK-ACT-2006-46",
+  "jurisdiction_id": "UK",
+  "official_title": "Companies Act 2006 (c. 46)",
+  "short_title": "Companies Act 2006",
+  "instrument_type": "act",
+  "topic_tags": [
+   "corporate"
+  ],
+  "issuing_authority": "UK Parliament",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-UK-04"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "UK-ECCTA-2023",
+  "jurisdiction_id": "UK",
+  "official_title": "Economic Crime and Corporate Transparency Act 2023 (identity verification commencement)",
+  "short_title": "ECCTA identity verification",
+  "instrument_type": "act",
+  "topic_tags": [
+   "corporate"
+  ],
+  "issuing_authority": "UK Parliament / Companies House",
+  "status": "in_force",
+  "commencement_date": "2025-11-18",
+  "source_ids": [
+   "SRC-UK-06"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Companies House identity verification for directors and PSCs mandatory from 18 November 2025."
+ },
+ {
+  "instrument_id": "UK-DMCC-2024",
+  "jurisdiction_id": "UK",
+  "official_title": "Digital Markets, Competition and Consumers Act 2024",
+  "short_title": "DMCC Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "consumer_ecommerce",
+   "competition"
+  ],
+  "issuing_authority": "UK Parliament / CMA",
+  "status": "partially_commenced",
+  "commencement_date": "2025-04-06",
+  "phase_in_dates": [
+   {
+    "date": "2025-04-06",
+    "scope": "CMA direct consumer-law enforcement with fines up to 10% of global turnover"
+   }
+  ],
+  "source_ids": [
+   "SRC-UK-06",
+   "SRC-UK-07"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "Subscription-contract rules were still pending at the cut-off."
+ },
+ {
+  "instrument_id": "UK-HMRC-ASA",
+  "jurisdiction_id": "UK",
+  "official_title": "HMRC Venture Capital Schemes Manual VCM33025: Advance Subscription Agreements",
+  "short_title": "UK ASA / SEIS guidance",
+  "instrument_type": "guidance",
+  "topic_tags": [
+   "fundraising",
+   "tax"
+  ],
+  "issuing_authority": "HMRC",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-UK-07"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "ASA must have no refund, no interest, no variation and a conversion longstop date to keep SEIS/EIS relief."
+ },
+ {
+  "instrument_id": "CA-PIPEDA",
+  "jurisdiction_id": "CA",
+  "official_title": "Personal Information Protection and Electronic Documents Act (S.C. 2000, c. 5)",
+  "short_title": "PIPEDA",
+  "instrument_type": "act",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "Parliament of Canada",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-CA-01"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Bill C-27 (CPPA/AIDA) died on prorogation in January 2025."
+ },
+ {
+  "instrument_id": "CA-RPAA-2021",
+  "jurisdiction_id": "CA",
+  "official_title": "Retail Payment Activities Act (S.C. 2021, c. 23)",
+  "short_title": "RPAA",
+  "instrument_type": "act",
+  "topic_tags": [
+   "payments_fintech"
+  ],
+  "issuing_authority": "Parliament of Canada / Bank of Canada",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-CA-01",
+   "SRC-CA-02"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "CA-DST",
+  "jurisdiction_id": "CA",
+  "official_title": "Digital Services Tax Act and Regulations (SOR/2024-1597)",
+  "short_title": "Canada DST",
+  "instrument_type": "act",
+  "topic_tags": [
+   "tax"
+  ],
+  "issuing_authority": "Parliament of Canada / CRA",
+  "status": "repealed",
+  "source_ids": [
+   "SRC-CA-01"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "Retroactively repealed 26 March 2026 (repeal date per secondary sources)."
+ },
+ {
+  "instrument_id": "CA-QC-P39-1",
+  "jurisdiction_id": "CA-QC",
+  "official_title": "Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), as amended by Law 25",
+  "short_title": "Québec Law 25",
+  "instrument_type": "act",
+  "topic_tags": [
+   "privacy",
+   "children"
+  ],
+  "issuing_authority": "National Assembly of Québec",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-CA-03"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Consent of the person with parental authority for minors under 14. French-language requirements under Bill 96 for notices and terms."
+ },
+ {
+  "instrument_id": "SG-PDPA-2012",
+  "jurisdiction_id": "SG",
+  "official_title": "Personal Data Protection Act 2012",
+  "short_title": "PDPA",
+  "instrument_type": "act",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "Parliament of Singapore / PDPC",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-SG-01"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "SG-PSA-2019",
+  "jurisdiction_id": "SG",
+  "official_title": "Payment Services Act 2019 and Payment Services Regulations 2019",
+  "short_title": "Payment Services Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "payments_fintech"
+  ],
+  "issuing_authority": "MAS",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-SG-02"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "SG-WFA-2025",
+  "jurisdiction_id": "SG",
+  "official_title": "Workplace Fairness Act 2025 (No. 8 of 2025)",
+  "short_title": "Workplace Fairness Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "employment"
+  ],
+  "issuing_authority": "Parliament of Singapore",
+  "status": "enacted_not_in_force",
+  "publication_date": "2025-02-13",
+  "source_ids": [
+   "SRC-SG-03"
+  ],
+  "verification_level": "PENDING / NOT YET IN FORCE",
+  "notes": "Enacted; commencement not yet in force at the cut-off."
+ },
+ {
+  "instrument_id": "SG-IMDA-AGENTIC-AI",
+  "jurisdiction_id": "SG",
+  "official_title": "Model AI Governance Framework for Agentic AI (Version 1.5)",
+  "short_title": "IMDA Agentic AI framework",
+  "instrument_type": "voluntary_guidance",
+  "topic_tags": [
+   "ai"
+  ],
+  "issuing_authority": "IMDA",
+  "status": "voluntary_guidance",
+  "publication_date": "2026-06-05",
+  "source_ids": [
+   "SRC-SG-04"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Voluntary, not law. Four dimensions: bound risks upfront, meaningful human accountability, technical and runtime controls, end-user literacy."
+ },
+ {
+  "instrument_id": "SG-COPYRIGHT-2021",
+  "jurisdiction_id": "SG",
+  "official_title": "Copyright Act 2021",
+  "short_title": "Singapore Copyright Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "ip",
+   "ai"
+  ],
+  "issuing_authority": "Parliament of Singapore",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-SG-05"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "SG-CYBERSEC-AMEND-2024",
+  "jurisdiction_id": "SG",
+  "official_title": "Cybersecurity (Amendment) Act 2024 and Significant Investments Review Act 2024",
+  "short_title": "SG Cybersecurity Amendment / SIRA",
+  "instrument_type": "act",
+  "topic_tags": [
+   "cybersecurity",
+   "foreign_investment"
+  ],
+  "issuing_authority": "Parliament of Singapore",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-SG-06"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "AU-ACT-2024-CSA",
+  "jurisdiction_id": "AU",
+  "official_title": "Cyber Security Act 2024 and Cyber Security (Ransomware Payment Reporting) Rules 2025 (F2025L00278)",
+  "short_title": "AU Cyber Security Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "cybersecurity"
+  ],
+  "issuing_authority": "Parliament of Australia / Home Affairs",
+  "status": "in_force",
+  "phase_in_dates": [
+   {
+    "date": "2026-01-01",
+    "scope": "Full compliance enforcement of ransomware payment reporting"
+   }
+  ],
+  "source_ids": [
+   "SRC-AU-01",
+   "SRC-AU-02"
+  ],
+  "verification_level": "PARTIALLY VERIFIED"
+ },
+ {
+  "instrument_id": "AU-PRIVACY-1988",
+  "jurisdiction_id": "AU",
+  "official_title": "Privacy Act 1988 (as amended, including the statutory tort for serious invasions of privacy)",
+  "short_title": "AU Privacy Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "privacy",
+   "ai"
+  ],
+  "issuing_authority": "Parliament of Australia / OAIC",
+  "status": "in_force",
+  "phase_in_dates": [
+   {
+    "date": "2025-06-10",
+    "scope": "Statutory tort for serious invasions of privacy (applies even below the AUD 3M small-business threshold)"
+   },
+   {
+    "date": "2026-12-10",
+    "scope": "Automated decision-making (ADM) privacy-policy disclosures for APP entities"
+   }
+  ],
+  "source_ids": [
+   "SRC-AU-02"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "Tranche 2 reforms remain pending. Tort and ADM dates confirmed via secondary sources."
+ },
+ {
+  "instrument_id": "CN-PIPL-2021",
+  "jurisdiction_id": "CN",
+  "official_title": "Personal Information Protection Law of the People's Republic of China",
+  "short_title": "PIPL",
+  "instrument_type": "law",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "National People's Congress",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-CN-01"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "No general legitimate-interests ground (Art. 13). Chinese text prevails; English is a reference translation."
+ },
+ {
+  "instrument_id": "CN-AI-LABELING-2025",
+  "jurisdiction_id": "CN",
+  "official_title": "Measures for Labeling AI-Generated Synthetic Content",
+  "short_title": "China AI labeling measures",
+  "instrument_type": "departmental_rule",
+  "topic_tags": [
+   "ai"
+  ],
+  "issuing_authority": "Cyberspace Administration of China",
+  "status": "in_force",
+  "commencement_date": "2025-09-01",
+  "source_ids": [
+   "SRC-CN-01"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "Mandatory visible and metadata labels on AI synthetic content. Native-language primary verification still required."
+ },
+ {
+  "instrument_id": "CN-CAC-INCIDENT-2025",
+  "jurisdiction_id": "CN",
+  "official_title": "Cybersecurity Incident Reporting Measures",
+  "short_title": "China incident reporting measures",
+  "instrument_type": "departmental_rule",
+  "topic_tags": [
+   "cybersecurity"
+  ],
+  "issuing_authority": "Cyberspace Administration of China",
+  "status": "in_force",
+  "commencement_date": "2025-11-01",
+  "source_ids": [
+   "SRC-CN-01"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "1-hour (CIIOs) and 4-hour (other network operators) clocks for relatively major incidents. Amended Cybersecurity Law in force 1 January 2026."
+ },
+ {
+  "instrument_id": "AE-PDPL-2021",
+  "jurisdiction_id": "AE",
+  "official_title": "Federal Decree-Law No. 45 of 2021 Concerning the Protection of Personal Data",
+  "short_title": "UAE PDPL",
+  "instrument_type": "decree_law",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "UAE Federal Government",
+  "status": "enacted_not_in_force",
+  "publication_date": "2021-09-20",
+  "source_ids": [
+   "SRC-AE-01"
+  ],
+  "verification_level": "PENDING / NOT YET IN FORCE",
+  "notes": "Executive Regulations still pending at the cut-off, so practical enforceability of the Mainland PDPL is unresolved. No general legitimate-interests ground (Art. 4). Does not apply inside DIFC/ADGM, which have their own laws."
+ },
+ {
+  "instrument_id": "AE-CT-2022",
+  "jurisdiction_id": "AE",
+  "official_title": "Federal Decree-Law No. 47 of 2022 on Taxation of Corporations and Businesses",
+  "short_title": "UAE Corporate Tax",
+  "instrument_type": "decree_law",
+  "topic_tags": [
+   "tax"
+  ],
+  "issuing_authority": "UAE Federal Government",
+  "status": "in_force",
+  "publication_date": "2022-10-03",
+  "source_ids": [
+   "SRC-AE-02"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "AE-ADGM-DPR-2021",
+  "jurisdiction_id": "AE-ADGM",
+  "official_title": "ADGM Data Protection Regulations 2021",
+  "short_title": "ADGM DPR",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "ADGM",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-AE-03"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "AE-DIFC-DPL-2020",
+  "jurisdiction_id": "AE-DIFC",
+  "official_title": "DIFC Data Protection Law No. 5 of 2020",
+  "short_title": "DIFC DPL",
+  "instrument_type": "law",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "DIFC",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-AE-04"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "JP-AI-PROMOTION-2025",
+  "jurisdiction_id": "JP",
+  "official_title": "Act on Promotion of Research and Development, and Utilization of AI-related Technology",
+  "short_title": "Japan AI Promotion Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "ai"
+  ],
+  "issuing_authority": "National Diet / Cabinet Office",
+  "status": "in_force",
+  "commencement_date": "2025-09-01",
+  "source_ids": [
+   "SRC-JP-01"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Fully enforced 1 September 2025. Cooperative duties; government can investigate and issue guidance; no monetary fines."
+ },
+ {
+  "instrument_id": "JP-APPI",
+  "jurisdiction_id": "JP",
+  "official_title": "Act on the Protection of Personal Information",
+  "short_title": "APPI",
+  "instrument_type": "act",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "National Diet / PPC",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-JP-02",
+   "SRC-JP-04"
+  ],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "A July 2026 amendment (Act No. 56 of 2026) is reported in secondary sources; English text is a tentative translation."
+ },
+ {
+  "instrument_id": "JP-COMPANIES-ACT-2005",
+  "jurisdiction_id": "JP",
+  "official_title": "Companies Act (Act No. 86 of 2005)",
+  "short_title": "Japan Companies Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "corporate"
+  ],
+  "issuing_authority": "National Diet",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-JP-03"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "KR-PIPA",
+  "jurisdiction_id": "KR",
+  "official_title": "Personal Information Protection Act",
+  "short_title": "PIPA",
+  "instrument_type": "act",
+  "topic_tags": [
+   "privacy",
+   "children"
+  ],
+  "issuing_authority": "National Assembly / PIPC",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-KR-01"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Under-14 parental consent. Domestic representative duties for qualifying foreign operators. Korean-language notices."
+ },
+ {
+  "instrument_id": "KR-AI-BASIC-ACT",
+  "jurisdiction_id": "KR",
+  "official_title": "AI Basic Act and Enforcement Decree",
+  "short_title": "Korea AI Basic Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "ai"
+  ],
+  "issuing_authority": "National Assembly / MSIT",
+  "status": "in_force",
+  "commencement_date": "2026-01-22",
+  "source_ids": [],
+  "verification_level": "PARTIALLY VERIFIED",
+  "notes": "In force 22 January 2026 with at least a one-year fine grace period. Advance notice and generative-output labeling; high-impact AI oversight; domestic representative for large foreign operators. Korean text not yet verified at source."
+ },
+ {
+  "instrument_id": "KR-NETWORK-ACT",
+  "jurisdiction_id": "KR",
+  "official_title": "Network Act (information and communications network law)",
+  "short_title": "Korea Network Act",
+  "instrument_type": "act",
+  "topic_tags": [
+   "cybersecurity"
+  ],
+  "issuing_authority": "National Assembly / MSIT",
+  "status": "in_force",
+  "phase_in_dates": [
+   {
+    "date": "2026-10-01",
+    "scope": "24-hour intrusion reporting clock to MSIT/KISA codified"
+   }
+  ],
+  "source_ids": [],
+  "verification_level": "SECONDARY SOURCE ONLY"
+ },
+ {
+  "instrument_id": "BR-LGPD-2018",
+  "jurisdiction_id": "BR",
+  "official_title": "Lei Geral de Proteção de Dados Pessoais (Law 13.709/2018)",
+  "short_title": "LGPD",
+  "instrument_type": "law",
+  "topic_tags": [
+   "privacy",
+   "ai"
+  ],
+  "issuing_authority": "National Congress / ANPD",
+  "status": "in_force",
+  "publication_date": "2018-08-14",
+  "source_ids": [
+   "SRC-BR-02"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "Art. 20 right to review of automated decisions binds today."
+ },
+ {
+  "instrument_id": "BR-ANPD-RES-19-2024",
+  "jurisdiction_id": "BR",
+  "official_title": "ANPD Resolution 19/2024: Regulation on International Transfer of Personal Data",
+  "short_title": "ANPD transfer regulation",
+  "instrument_type": "regulation",
+  "topic_tags": [
+   "privacy"
+  ],
+  "issuing_authority": "ANPD",
+  "status": "in_force",
+  "publication_date": "2024-08-23",
+  "source_ids": [
+   "SRC-BR-01"
+  ],
+  "verification_level": "VERIFIED",
+  "notes": "ANPD standard contractual clauses must be used unaltered."
+ },
+ {
+  "instrument_id": "BR-LC-182-2021",
+  "jurisdiction_id": "BR",
+  "official_title": "Complementary Law 182/2021 (Marco Legal das Startups)",
+  "short_title": "Brazil Startup Legal Framework",
+  "instrument_type": "law",
+  "topic_tags": [
+   "fundraising",
+   "corporate"
+  ],
+  "issuing_authority": "National Congress",
+  "status": "in_force",
+  "source_ids": [
+   "SRC-BR-03"
+  ],
+  "verification_level": "VERIFIED"
+ },
+ {
+  "instrument_id": "BR-CDC-WITHDRAWAL",
+  "jurisdiction_id": "BR",
+  "official_title": "Brazilian Consumer Defense Code: right of withdrawal for distance purchases",
+  "short_title": "Brazil Consumer Code",
+  "instrument_type": "law",
+  "topic_tags": [
+   "consumer_ecommerce"
+  ],
+  "issuing_authority": "National Congress",
+  "status": "in_force",
+  "source_ids": [],
+  "verification_level": "SECONDARY SOURCE ONLY",
+  "notes": "7-day withdrawal right for off-premises/online purchases as summarised in the handbook; no official source row in the register."
+ },
+ {
+  "instrument_id": "BR-PL-2338-2023",
+  "jurisdiction_id": "BR",
+  "official_title": "Bill PL 2338/2023 (Brazil AI Bill)",
+  "short_title": "Brazil AI Bill",
+  "instrument_type": "bill",
+  "topic_tags": [
+   "ai"
+  ],
+  "issuing_authority": "Chamber of Deputies",
+  "status": "draft",
+  "source_ids": [],
+  "verification_level": "DRAFT / PROPOSED",
+  "notes": "Pending in the Chamber of Deputies. Not law in force."
+ }
+]

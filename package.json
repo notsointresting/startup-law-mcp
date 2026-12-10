@@ -1,0 +1,58 @@
+{
+  "name": "startup-law-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server that helps founders research startup legal obligations across jurisdictions, with official-source citations. General information, not legal advice.",
+  "type": "module",
+  "bin": {
+    "startup-law-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate-data": "tsx scripts/validate-data.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "legal",
+    "startup",
+    "compliance",
+    "founders",
+    "privacy",
+    "gdpr",
+    "dpdp",
+    "ai-act",
+    "regtech",
+    "legal-research"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/notsointresting/startup-law-mcp.git"
+  }
+}
